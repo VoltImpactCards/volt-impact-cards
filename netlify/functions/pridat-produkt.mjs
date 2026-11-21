@@ -8,6 +8,9 @@
 //          GET  /.netlify/functions/pridat-produkt   (test připojení)
 // Hlavička: x-api-key: <POKESKLAD_API_KEY>
 //
+// Povinné pole "sklad": david | dada | spolecny – uloží se k produktu jako
+// zdrojSklad + zdrojSkladNazev, aby bylo jasné, komu patří výnos z prodeje.
+//
 // Proměnné prostředí na Netlify (Project configuration → Environment variables):
 //   POKESKLAD_API_KEY  – tajný klíč, který zadáš i v PokéSkladu (povinné)
 //   GITHUB_TOKEN       – fine-grained token jen pro tento repozitář,
@@ -22,6 +25,9 @@ const BRANCH = process.env.GITHUB_BRANCH || "main";
 const GROUPS = ["bulks", "decks", "singles"];
 const MAX_IMGS = 8;
 const MAX_IMG_BYTES = 2.5 * 1024 * 1024; // jedna fotka po dekódování
+
+// Sklady v PokéSkladu → komu patří výnos z prodeje produktu
+const SKLADY = { david: "Davida", dada: "Dády", spolecny: "Společný" };
 
 // Edice (TCGdex id nebo název) → klíč série na webu + popisek + éra
 const SERIE = [
@@ -191,6 +197,8 @@ function buildProduct(input, imgPaths) {
       addedAt: new Date().toISOString().slice(0, 10),
       source: "pokesklad",
       pokeskladId: cleanText(input.pokeskladId, 80),
+      zdrojSklad: String(input.sklad),
+      zdrojSkladNazev: SKLADY[input.sklad],
     },
   };
 }
@@ -205,6 +213,7 @@ function validate(input) {
   if (!imgs.length) errs.push("Produkt musí mít aspoň jednu fotku.");
   if (imgs.length > MAX_IMGS) errs.push(`Maximálně ${MAX_IMGS} fotek.`);
   if (!cleanText(input?.pokeskladId, 80)) errs.push("Chybí pokeskladId (ID návrhu z PokéSkladu).");
+  if (!Object.hasOwn(SKLADY, String(input?.sklad ?? ""))) errs.push(`Chybí nebo neznámý sklad (povoleno: ${Object.keys(SKLADY).join(", ")}).`);
   return errs;
 }
 
@@ -261,7 +270,7 @@ async function commitProduct(input, attempt = 1) {
   const commit = await gh("git/commits", {
     method: "POST",
     body: JSON.stringify({
-      message: `PokéSklad: nový produkt „${product.title}“`,
+      message: `PokéSklad: nový produkt „${product.title}“ (sklad ${product.zdrojSkladNazev})`,
       tree: tree.sha,
       parents: [headSha],
     }),
