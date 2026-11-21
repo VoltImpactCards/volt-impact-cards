@@ -642,7 +642,7 @@ function productRow(p, i, tab) {
     : `<span class="stock-badge-low">0 ks</span>`;
   return `<tr>
     <td><img class="prod-img" src="${imgSrc}" onerror="this.style.opacity='0.2'" alt=""/></td>
-    <td><div class="prod-name">${p.title}</div><div class="prod-set">${p.seriesLabel || ''}</div></td>
+    <td><div class="prod-name">${p.title}</div><div class="prod-set">${p.seriesLabel || ''}${p.zdrojSkladNazev ? ' · sklad ' + p.zdrojSkladNazev : ''}</div></td>
     <td><span class="price-badge">${p.price} Kč</span></td>
     <td>${stockBadge}</td>
     <td style="font-size:0.78rem;color:var(--grey)">${p.seriesLabel || p.series || ''}</td>
@@ -1347,7 +1347,7 @@ function saveProduct() {
     toast('Produkt přidán ✓', 'ok');
   } else {
     if (data[tab][idx] && data[tab][idx].addedAt) product.addedAt = data[tab][idx].addedAt;
-    data[tab][idx] = product;
+    data[tab][idx] = { ...data[tab][idx], ...product }; // zachová i další údaje (např. zdrojSklad z PokéSkladu)
     toast('Produkt upraven ✓', 'ok');
   }
 
