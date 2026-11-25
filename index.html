@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
   <meta name="google-site-verification" content="dsBC_xvyvnM3LtR0whIvZzaU-yu9-rmNalU_zwrUGDA" />
   <meta name="seznam-wmt" content="al5AGoS8XEtFZaIEopt1PehRCiSmiS8N" />
   <!-- Google tag (gtag.js) -->
@@ -775,6 +776,8 @@
     .pay-row span { color: var(--grey); }
     .pay-row b { color: var(--white); font-family: var(--font-mono, ui-monospace, monospace); letter-spacing: .3px; }
     .pay-row b.big { color: var(--yellow); font-size: 1.05rem; }
+    /* iPhone/Safari dělá z čísla účtu odkaz na telefon (modrý) – vrátíme mu barvu textu */
+    .pay-box a, .pay-box a[x-apple-data-detectors], .pay-row b a { color: inherit !important; text-decoration: none !important; font: inherit !important; }
     .pay-qr { text-align: center; margin: 16px 0 4px; }
     .pay-qr img, .pay-qr canvas { background: #fff; padding: 10px; border-radius: 10px; }
     .pay-qr div { color: var(--grey); font-size: 0.76rem; margin-top: 8px; }
@@ -1034,7 +1037,7 @@
     <div class="product-info"><h3><a class="card-link" href="/karta/phantasmal-flames-bulk-71-ks/">Phantasmal Flames Bulk (71 ks)</a></h3><div class="product-price">250 <small>Kč</small></div></div>
   </div>
 <div class="product-card prerendered">
-    <div class="product-img-wrap"><img src="img/s/flames34_1.jpg.webp" srcset="img/s/flames34_1.jpg.webp 400w, img/m/flames34_1.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="img/flames34_1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Phantasmal Flames Bulk (34 ks)" width="400" height="400" decoding="async"/><span class="stock-badge">3 ks</span><span class="product-type-badge">Phantasmal Flames</span></div>
+    <div class="product-img-wrap"><img src="img/s/flames34_1.jpg.webp" srcset="img/s/flames34_1.jpg.webp 400w, img/m/flames34_1.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="img/flames34_1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Phantasmal Flames Bulk (34 ks)" width="400" height="400" decoding="async"/><span class="stock-badge">2 ks</span><span class="product-type-badge">Phantasmal Flames</span></div>
     <div class="product-info"><h3><a class="card-link" href="/karta/phantasmal-flames-bulk-34-ks/">Phantasmal Flames Bulk (34 ks)</a></h3><div class="product-price">100 <small>Kč</small></div></div>
   </div>
 <div class="product-card prerendered">
@@ -1048,10 +1051,6 @@
 <div class="product-card prerendered">
     <div class="product-img-wrap"><img src="img/s/img_1506.jpg.webp" srcset="img/s/img_1506.jpg.webp 400w, img/m/img_1506.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="img/img_1506.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Mega Evolutions Bulk (95 ks)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">3 ks</span><span class="product-type-badge">Mega Evolutions</span></div>
     <div class="product-info"><h3><a class="card-link" href="/karta/mega-evolutions-bulk-95-ks/">Mega Evolutions Bulk (95 ks)</a></h3><div class="product-price">300 <small>Kč</small></div></div>
-  </div>
-<div class="product-card prerendered">
-    <div class="product-img-wrap"><img src="img/s/img_1605.jpg.webp" srcset="img/s/img_1605.jpg.webp 400w, img/m/img_1605.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="img/img_1605.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Mega Evolutions Trainers Bulk (39 ks)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">1 ks</span><span class="product-type-badge">Mega Evolutions</span></div>
-    <div class="product-info"><h3><a class="card-link" href="/karta/mega-evolutions-trainers-bulk-39-ks/">Mega Evolutions Trainers Bulk (39 ks)</a></h3><div class="product-price">200 <small>Kč</small></div></div>
   </div>
 <div class="product-card prerendered">
     <div class="product-img-wrap"><img src="img/s/jt_mix100_1.jpg.webp" srcset="img/s/jt_mix100_1.jpg.webp 400w, img/m/jt_mix100_1.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="img/jt_mix100_1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Journey Together Mix (100 ks)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">3 ks</span><span class="product-type-badge">Journey Together</span></div>
@@ -1088,6 +1087,14 @@
 <div class="product-card prerendered">
     <div class="product-img-wrap"><img src="img/s/img_1800_2.jpg.webp" srcset="img/s/img_1800_2.jpg.webp 400w, img/m/img_1800_2.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="img/img_1800_2.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Korejský Bulk (500 ks)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">2 ks</span><span class="product-type-badge">Korean</span></div>
     <div class="product-info"><h3><a class="card-link" href="/karta/korejsky-bulk-500-ks/">Korejský Bulk (500 ks)</a></h3><div class="product-price">1000 <small>Kč</small></div></div>
+  </div>
+<div class="product-card prerendered">
+    <div class="product-img-wrap"><img src="img/s/pks-evolucni-pokemon-bulk-85-karet-mwqho11h-1.jpg.webp" srcset="img/s/pks-evolucni-pokemon-bulk-85-karet-mwqho11h-1.jpg.webp 400w, img/m/pks-evolucni-pokemon-bulk-85-karet-mwqho11h-1.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="img/pks-evolucni-pokemon-bulk-85-karet-mwqho11h-1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Evoluční Pokémon Bulk (85 karet)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">4 ks</span><span class="product-type-badge">Mix</span></div>
+    <div class="product-info"><h3><a class="card-link" href="/karta/evolucni-pokemon-bulk-85-karet/">Evoluční Pokémon Bulk (85 karet)</a></h3><div class="product-price">250 <small>Kč</small></div></div>
+  </div>
+<div class="product-card prerendered soldout">
+    <div class="product-img-wrap"><img src="img/s/img_1605.jpg.webp" srcset="img/s/img_1605.jpg.webp 400w, img/m/img_1605.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="img/img_1605.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Mega Evolutions Trainers Bulk (39 ks)" width="400" height="400" decoding="async" loading="lazy"/><div class="soldout-overlay"><span>Vyprodáno</span></div><span class="stock-badge soldout-badge">Vyprodáno</span><span class="product-type-badge">Mega Evolutions</span></div>
+    <div class="product-info"><h3><a class="card-link" href="/karta/mega-evolutions-trainers-bulk-39-ks/">Mega Evolutions Trainers Bulk (39 ks)</a></h3><div class="product-price">200 <small>Kč</small></div></div>
   </div>
 <div class="product-card prerendered soldout">
     <div class="product-img-wrap"><img src="img/s/sv151_88_1.jpg.webp" srcset="img/s/sv151_88_1.jpg.webp 400w, img/m/sv151_88_1.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="img/sv151_88_1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="SV: 151 Bulk (88 ks)" width="400" height="400" decoding="async" loading="lazy"/><div class="soldout-overlay"><span>Vyprodáno</span></div><span class="stock-badge soldout-badge">Vyprodáno</span><span class="product-type-badge">SV: 151</span></div>
@@ -1430,11 +1437,17 @@
     <div class="section-header" style="margin-bottom:0">
       <div class="section-tag">Recenze</div>
       <h2 class="section-title">Co říkají <span>zákazníci</span></h2>
-      <!--RECENZE-SOUHRN--><p class="rev-sum">Zatím tu žádné recenze nejsou.</p><!--/RECENZE-SOUHRN-->
+      <!--RECENZE-SOUHRN--><p class="rev-sum"><span class="rev-stars" aria-label="5 z 5 hvězdiček">★★★★★<span class="off"></span></span> <b>5,0</b> z 5 · 1 recenze</p><!--/RECENZE-SOUHRN-->
     </div>
     <button class="btn-secondary" type="button" id="rev-open" onclick="openReview()">Napsat recenzi</button>
   </div>
-  <div class="rev-grid" id="rev-grid"><!--RECENZE--><p class="rev-empty">Nakupovali jste u nás? Budeme rádi, když napíšete první recenzi.</p><!--/RECENZE--></div>
+  <div class="rev-grid" id="rev-grid"><!--RECENZE-->
+<figure class="rev-card">
+  <span class="rev-stars" aria-label="5 z 5 hvězdiček">★★★★★<span class="off"></span></span>
+  <blockquote>Rychlé dodání, karty v deklarovaném stavu. Určitě nakoupím znova.</blockquote>
+  <figcaption><b>Martin V.</b> · 11. 11. 2026</figcaption>
+</figure>
+<!--/RECENZE--></div>
 
   <form class="rev-form" id="rev-form" hidden onsubmit="sendReview(event)" novalidate>
     <div id="rev-fields">
