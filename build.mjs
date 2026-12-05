@@ -85,7 +85,10 @@ const CSS = `*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter','Segoe UI',Arial,sans-serif;background:var(--bg);color:#fff;line-height:1.6}
 a{color:inherit}
 .wrap{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
+.wrap{position:relative}
 .top{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:28px}
+.lang{position:absolute;top:40px;right:20px;color:var(--grey);text-decoration:none;font-size:.75rem;font-weight:800;letter-spacing:.5px;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 11px}
+.lang:hover{color:var(--yellow);border-color:rgba(245,197,24,.5)}
 .top img{height:34px}
 .top span{font-weight:800;letter-spacing:1.4px;text-transform:uppercase;font-size:.9rem}
 .top span i{color:var(--yellow);font-style:normal}
@@ -153,8 +156,12 @@ const GTAG = `<!-- Google tag (gtag.js) -->
   gtag('config', 'AW-18418072866');
 </script>`;
 
-const head = ({ title, desc, url, img, extraLd }) => `<!DOCTYPE html>
-<html lang="cs">
+/* alt = adresa stejné stránky v druhém jazyce (přepínač CZ/EN + hreflang) */
+const hreflang = (cs, en) => `<link rel="alternate" hreflang="cs" href="${cs}"/>
+<link rel="alternate" hreflang="en" href="${en}"/>
+<link rel="alternate" hreflang="x-default" href="${cs}"/>`;
+const head = ({ title, desc, url, img, extraLd, lang = 'cs', alt }) => `<!DOCTYPE html>
+<html lang="${lang}">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -162,6 +169,7 @@ ${GTAG}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}"/>
 <link rel="canonical" href="${url}"/>
+${alt ? (lang === 'en' ? hreflang(alt, url) : hreflang(url, alt)) : ''}
 <meta name="robots" content="index, follow"/>
 <meta name="theme-color" content="#080810"/>
 <link rel="icon" type="image/png" href="${SITE}/img/logo_nav.png"/>
@@ -171,7 +179,7 @@ ${GTAG}
 <meta property="og:description" content="${esc(desc)}"/>
 <meta property="og:url" content="${url}"/>
 <meta property="og:image" content="${img}"/>
-<meta property="og:locale" content="cs_CZ"/>
+<meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'cs_CZ'}"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="${esc(title)}"/>
 <meta name="twitter:description" content="${esc(desc)}"/>
@@ -182,10 +190,11 @@ ${extraLd || ''}
 </head>
 <body>
 <div class="wrap">
-<a class="top" href="${SITE}/" style="text-decoration:none">
+<a class="top" href="${SITE}${lang === 'en' ? '/en/' : '/'}" style="text-decoration:none">
   <img src="${SITE}/img/logo_nav.png" alt="Volt Impact Cards" width="24" height="34"/>
   <span>Volt Impact <i>Cards</i></span>
-</a>`;
+</a>
+${alt ? `<a class="lang" href="${alt}" hreflang="${lang === 'en' ? 'cs' : 'en'}">${lang === 'en' ? 'CZ' : 'EN'}</a>` : ''}`;
 
 const CONSENT_BANNER = `<!-- Lišta souhlasu s cookies -->
 <style>
@@ -396,7 +405,7 @@ function productPage(p, similar) {
   const extraLd = `<script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script type="application/ld+json">${JSON.stringify(crumbs)}</script>`;
 
-  return head({ title, desc, url, img, extraLd }) + `
+  return head({ title, desc, url, img, extraLd, alt: `${SITE}/en/card/${p.slug}/` }) + `
 <div class="crumbs"><a href="${SITE}/">Nabídka</a> › <a href="${SITE}/${OUT}/">Karty</a> › ${esc(p.title)}</div>
 <div class="grid">
   <div>
@@ -433,7 +442,7 @@ function catalogPage(all) {
   const url = `${SITE}/${OUT}/`;
   const title = 'Všechny karty a bulky | Volt Impact Cards';
   const desc = `Kompletní seznam ${all.length} produktů – Pokémon TCG bulk sety, singl karty a decky skladem. Brno a celá ČR.`;
-  return head({ title, desc, url, img: `${SITE}/img/logo.png` }) + `
+  return head({ title, desc, url, img: `${SITE}/img/logo.png`, alt: `${SITE}/en/card/` }) + `
 <div class="crumbs"><a href="${SITE}/">Nabídka</a> › Karty</div>
 <h1 style="margin-bottom:18px">Všechny produkty</h1>
 <div class="catlist">
@@ -578,7 +587,7 @@ function skupinaPage(kind, key, label, popis, items) {
   };
   const extraLd = `<script type="application/ld+json">${JSON.stringify(crumbs)}</script>
 <script type="application/ld+json">${JSON.stringify(list)}</script>`;
-  return head({ title, desc, url, img: `${SITE}/${items[0].imgs[0]}`, extraLd }) + `
+  return head({ title, desc, url, img: `${SITE}/${items[0].imgs[0]}`, extraLd, alt: `${SITE}/en/${kind === 'era' ? 'era' : 'series'}/${key}/` }) + `
 <div class="crumbs"><a href="${SITE}/">Nabídka</a> › <a href="${SITE}/serie/">Série a éry</a> › ${esc(label)}</div>
 <h1 style="margin-bottom:12px">${esc(nadpis)}</h1>
 <p class="desc" style="max-width:720px">${esc(popis)} Skladem máme ${skladem.length} ${skladem.length === 1 ? 'produkt' : (skladem.length < 5 ? 'produkty' : 'produktů')}${od !== null ? ' od ' + od + ' Kč' : ''}.</p>
@@ -597,7 +606,7 @@ function serieIndexPage(serie, ery) {
   const title = 'Pokémon karty podle sérií a ér | Volt Impact Cards';
   const desc = 'Pokémon karty rozdělené podle sérií a ér – Scarlet & Violet, Mega Evolution, Sword & Shield a další. Originální karty skladem.';
   const radek = (base, key, label, n) => `<a href="${SITE}/${base}/${key}/">${esc(label)} – ${n} ${n === 1 ? 'produkt' : (n < 5 ? 'produkty' : 'produktů')}</a>`;
-  return head({ title, desc, url, img: `${SITE}/img/logo.png` }) + `
+  return head({ title, desc, url, img: `${SITE}/img/logo.png`, alt: `${SITE}/en/series/` }) + `
 <div class="crumbs"><a href="${SITE}/">Nabídka</a> › Série a éry</div>
 <h1 style="margin-bottom:18px">Pokémon karty podle sérií a ér</h1>
 <h2 style="font-size:1.05rem;margin:18px 0 10px;color:var(--yellow)">Éry</h2>
@@ -722,9 +731,10 @@ const LEGAL_CSS = `
 .doc a{color:var(--yellow)}
 `;
 
+const LEGAL_EN_SLUG = { 'obchodni-podminky': 'terms', 'ochrana-osobnich-udaju': 'privacy', 'odstoupeni-od-smlouvy': 'withdrawal' };
 function legalPage(slug, title, desc, body) {
   const url = `${SITE}/${slug}/`;
-  return head({ title: `${title} | Volt Impact Cards`, desc, url, img: `${SITE}/img/logo.png` })
+  return head({ title: `${title} | Volt Impact Cards`, desc, url, img: `${SITE}/img/logo.png`, alt: `${SITE}/en/${LEGAL_EN_SLUG[slug]}/` })
     .replace('</style>', LEGAL_CSS + '</style>') + `
 <div class="crumbs"><a href="${SITE}/">Nabídka</a> › ${esc(title)}</div>
 <div class="doc">
@@ -871,6 +881,488 @@ for (const [slug, title, desc, body] of [
 }
 const LEGAL_SLUGS = ['obchodni-podminky', 'ochrana-osobnich-udaju', 'odstoupeni-od-smlouvy'];
 
+/* ══════════════════════════════════════════════════════════════════════
+   ANGLICKÁ VERZE WEBU (/en/)
+   Domovská stránka vzniká z české index.html přes slovník i18n/en-home.mjs,
+   ostatní stránky (produkty, série, éry, katalog, právní dokumenty) se generují tady.
+   Anglické texty produktů jsou v products.json (titleEn, descEn, featuresEn);
+   když chybí, použije se český text a běžné vlastnosti se přeloží samy.
+   ══════════════════════════════════════════════════════════════════════ */
+const EN = 'en';
+const zapisEn = (soubor, html) => writeFile(soubor, html, 'utf8');   // bez české typografie
+const FEAT_EN = { 'Near Mint (NM) stav': 'Near Mint (NM) condition', 'Lightly Played (LP) stav': 'Lightly Played (LP) condition',
+  'Moderately Played (MP) stav': 'Moderately Played (MP) condition', 'Originální neporušené karty': 'Genuine undamaged cards',
+  'Originální neporušená karta': 'Genuine undamaged card', 'Originální karty': 'Genuine cards', 'Originální karta': 'Genuine card',
+  'Bez duplicit': 'No duplicates', 'Singl karta': 'Single card', 'Může obsahovat duplicity': 'May contain duplicates' };
+const enP = p => ({
+  ...p,
+  title: p.titleEn || String(p.title).replace(/\((\d+) ks\)/, '($1 pcs)').replace(/\((\d+) karet\)/, '($1 cards)'),
+  desc: p.descEn || p.desc,
+  features: (p.featuresEn && p.featuresEn.length) ? p.featuresEn : (p.features || []).map(f => FEAT_EN[f] || f)
+});
+const allEn = all.map(enP);
+const czk = n => `${Number(n).toLocaleString('en-US')} CZK`;
+const vyprod = p => p.stock === 0 || p.soldout === true;
+
+const CONSENT_BANNER_EN = CONSENT_BANNER
+  .replace('aria-label="Souhlas s cookies"', 'aria-label="Cookie consent"')
+  .replace('Pro měření účinnosti reklamy používáme soubory cookie společnosti Google. Bez Vašeho souhlasu je nespouštíme. Více v <a href="/ochrana-osobnich-udaju/">ochraně osobních údajů</a>.',
+           'We use Google cookies to measure the effectiveness of our ads. We do not run them without your consent. More in our <a href="/en/privacy/">privacy policy</a>.')
+  .replace('>Přijmout</button>', '>Accept</button>')
+  .replace('>Odmítnout</button>', '>Decline</button>');
+
+const footEn = `<footer>
+  <p>Volt Impact Cards – Pokémon TCG, Brno and the whole Czech Republic</p>
+  <p style="margin-top:6px">Seller: ${SELLER.jmeno}${SELLER.ico ? ', Company ID (IČO) ' + SELLER.ico : ''}${SELLER.adresa ? ', ' + SELLER.adresa + ', Czech Republic' : ''}${SELLER.dph ? '' : ' · Not a VAT payer'}</p>
+  <p style="margin-top:6px"><a href="mailto:${MAIL}">${MAIL}</a> · <a href="https://wa.me/${WA}">WhatsApp</a> · <a href="${SITE}/en/">Back to the shop</a> · <a href="${SITE}/en/series/">Cards by set</a> · <a href="${SITE}/en/card/">All cards</a></p>
+  <p style="margin-top:6px"><a href="${SITE}/en/terms/">Terms and conditions</a> · <a href="${SITE}/en/privacy/">Privacy policy</a> · <a href="${SITE}/en/withdrawal/">Withdrawal from the contract</a></p>
+  <p style="margin-top:10px;opacity:.7">We are not affiliated with or sponsored by The Pokémon Company.</p>
+</footer>
+</div>
+${CONSENT_BANNER_EN}
+</body>
+</html>`;
+
+const stavEn = p => {
+  const ff = (p.features || []).join(' ');
+  return /Moderately Played|\(MP\)/.test(ff) ? 'Moderately Played (MP)' : /Lightly Played|\(LP\)/.test(ff) ? 'Lightly Played (LP)' : /Near Mint|\(NM\)/.test(ff) ? 'Near Mint (NM)' : '';
+};
+
+function productPageEn(p, similar) {
+  const url = `${SITE}/en/card/${p.slug}/`;
+  const img = `${SITE}/${p.imgs[0]}`;
+  const era = ERA_LABELS[p.era] || '';
+  const so = vyprod(p);
+  const kind = p.type === 'Single' ? 'Single card' : p.type === 'Deck' ? 'Deck' : 'Bulk set';
+  const titleKind = p.type === 'Single' ? 'Pokémon card' : p.type === 'Deck' ? 'Pokémon deck' : 'Pokémon cards';
+  const seriesInTitle = p.type === 'Single' && p.seriesLabel && !p.title.includes(p.seriesLabel) ? ' ' + p.seriesLabel : '';
+  const titleBase = `${p.title}${seriesInTitle} – ${titleKind}, ${czk(p.price)}`;
+  const title = titleBase.length <= 45 ? `${titleBase} | Volt Impact Cards` : titleBase;
+  const seriesUrl = SERIE_PAGES.has(p.series) ? `${SITE}/en/series/${p.series}/` : '';
+  const stav = stavEn(p);
+  const lead = p.type === 'Single'
+    ? `${p.title}${p.seriesLabel && !p.title.includes(p.seriesLabel) ? ' (' + p.seriesLabel + ')' : ''} Pokémon card`
+    : p.type === 'Deck' ? `${p.title} – ready-to-play Pokémon deck` : `${p.title} – Pokémon cards`;
+  const desc = `${lead} for ${czk(p.price)} – ${so ? 'currently sold out.' : `${p.stock} in stock${stav ? ', ' + stav + ' condition' : ''}.`} Genuine cards, shipping across the Czech Republic from 79 CZK, free pick-up in Brno.`;
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'Product',
+    name: p.title, description: p.desc || desc,
+    image: p.imgs.map(i => `${SITE}/${i}`),
+    category: kind,
+    brand: { '@type': 'Brand', name: 'Pokémon' },
+    sku: p.slug,
+    offers: {
+      '@type': 'Offer', url, price: p.price, priceCurrency: 'CZK',
+      priceValidUntil: ROK_DOPREDU, validFrom: DNES_ISO,
+      availability: so ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/UsedCondition',
+      seller: { '@type': 'Organization', name: 'Volt Impact Cards' },
+      shippingDetails: SHIPPING_LD,
+      hasMerchantReturnPolicy: RETURN_LD
+    }
+  };
+  const crumbs = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Shop', item: `${SITE}/en/` },
+      { '@type': 'ListItem', position: 2, name: 'Cards', item: `${SITE}/en/card/` },
+      { '@type': 'ListItem', position: 3, name: p.title, item: url }
+    ]
+  };
+  const extraLd = `<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script type="application/ld+json">${JSON.stringify(crumbs)}</script>`;
+  return head({ title, desc, url, img, extraLd, lang: EN, alt: `${SITE}/${OUT}/${p.slug}/` }) + `
+<div class="crumbs"><a href="${SITE}/en/">Shop</a> › <a href="${SITE}/en/card/">Cards</a> › ${esc(p.title)}</div>
+<div class="grid">
+  <div>
+    <div class="ph">${velkyImg(p.imgs[0], p.title, SITE + '/', ' fetchpriority="high"' + (so ? ' style="filter:grayscale(1);opacity:.8"' : ''))}</div>
+    ${p.imgs.length > 1 ? `<div class="thumbs">${p.imgs.slice(1).map(i => malyImg(i, p.title, SITE + '/')).join('')}</div>` : ''}
+  </div>
+  <div>
+    <h1>${esc(p.title)}</h1>
+    <div class="badges">
+      ${p.seriesLabel ? (seriesUrl ? `<a class="badge y" href="${seriesUrl}" style="text-decoration:none">${esc(p.seriesLabel)}</a>` : `<span class="badge y">${esc(p.seriesLabel)}</span>`) : ''}
+      ${era ? `<span class="badge">${esc(era)}</span>` : ''}
+      <span class="badge">${kind}</span>
+      <span class="badge ${so ? 'r' : ''}">${so ? 'Sold out' : 'In stock: ' + p.stock + ' pcs'}</span>
+    </div>
+    <div class="price">${czk(p.price)}</div>
+    ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ''}
+    ${(p.features || []).length ? `<ul class="feat">${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+    <div class="cta">
+      ${so ? '' : `<a class="p" href="${SITE}/en/#p=${p.slug}">Buy – add to cart</a>`}
+      <a class="s" href="${SITE}/en/">Back to the shop</a>
+    </div>
+  </div>
+</div>
+${similar.length ? `<div class="more">
+  <h2>More from ${esc(p.seriesLabel || 'the shop')}</h2>
+  <div class="mgrid">${similar.map(s => `<a class="mcard" href="${SITE}/en/card/${s.slug}/">
+    <div class="im">${kartaImg(s.imgs[0], s.title, SITE + '/')}</div>
+    <div class="t">${esc(s.title)}</div><div class="pr">${czk(s.price)}</div></a>`).join('')}</div>
+</div>` : ''}
+` + footEn;
+}
+
+function catalogPageEn(items) {
+  const url = `${SITE}/en/card/`;
+  return head({ title: 'All cards and bulk lots | Volt Impact Cards', desc: `Complete list of ${items.length} products – Pokémon TCG bulk sets, single cards and decks in stock. Shipping across the Czech Republic.`, url, img: `${SITE}/img/logo.png`, lang: EN, alt: `${SITE}/${OUT}/` }) + `
+<div class="crumbs"><a href="${SITE}/en/">Shop</a> › Cards</div>
+<h1 style="margin-bottom:18px">All products</h1>
+<div class="catlist">
+${items.map(p => `<a href="${SITE}/en/card/${p.slug}/">${esc(p.title)} – ${czk(p.price)}${p.stock === 0 ? ' (sold out)' : ''}</a>`).join('\n')}
+</div>
+` + footEn;
+}
+
+const SERIE_POPIS_EN = {
+  sv151: 'Scarlet & Violet – 151 is a special 2023 expansion dedicated to the original 151 Pokémon from the Kanto region. It is one of the most popular sets of recent years among collectors.',
+  obsidian: 'Obsidian Flames is a 2023 Scarlet & Violet expansion, famous for its Charizard ex as a Darkness-type Tera Pokémon.',
+  temporal: 'Temporal Forces is a 2024 Scarlet & Violet expansion that introduced Ancient and Future Pokémon and brought back ACE SPEC cards.',
+  sfa: 'Shrouded Fable is a special 2024 Scarlet & Violet expansion focused on the Pokémon of the Kitakami region.',
+  surging: 'Surging Sparks is a 2024 Scarlet & Violet expansion with Pikachu ex on its packaging.',
+  prismatic: 'Prismatic Evolutions is a special 2025 expansion dedicated to Eevee and all of its evolutions.',
+  jt: 'Journey Together is a 2025 Scarlet & Violet expansion that brought back Trainer’s Pokémon.',
+  mega: 'Mega Evolution is a 2025 series that brought Mega Evolutions back to the Pokémon TCG as Mega Pokémon ex cards.',
+  flames: 'Phantasmal Flames is a 2025 expansion of the Mega Evolution series.',
+  pokemongo: 'Pokémon GO is a special 2022 Sword & Shield expansion inspired by the mobile game of the same name.',
+  lost: 'Lost Origin is a 2022 Sword & Shield expansion that introduced the Lost Zone mechanic and Pokémon VSTAR cards.',
+  astral: 'Astral Radiance is a 2022 Sword & Shield expansion inspired by Pokémon Legends: Arceus.',
+  swshbase: 'Sword & Shield is the 2020 base expansion of the era of the same name, which introduced Pokémon V and VMAX cards.'
+};
+const SERIE_VICE_EN = {
+  sv151: 'The main set has 165 cards featuring Pokémon from the original Kanto Pokédex – from Bulbasaur to Mew. Collectors especially look for the Charizard ex, Mew ex and Erika’s Invitation illustrations; players value the cards for building decks with classic Pokémon.',
+  obsidian: 'The main set has 197 cards. Besides Charizard ex it offers a number of Tera Pokémon ex and Trainer cards that are useful in playable decks. Bulk from this set is a great base for a Scarlet & Violet collection.',
+  temporal: 'The main set has 162 cards, including Ancient and Future Pokémon such as Walking Wake ex and Iron Leaves ex, and ACE SPEC cards – each deck can contain only one of them.',
+  sfa: 'The main set has 64 cards and revolves around Pecharunt ex and the trio Okidogi, Munkidori and Fezandipiti. Thanks to its small size it is a popular set to complete.',
+  surging: 'The main set has 191 cards. Besides Pikachu ex it includes Dragon and Psychic Pokémon ex and many Trainer cards that work well in playable decks.',
+  prismatic: 'The main set has 131 cards and focuses on Eevee and its evolutions – Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon and Sylveon. It is one of the most sought-after sets of recent years.',
+  jt: 'The main set has 159 cards. It brings back Trainer’s Pokémon such as N’s Zoroark ex or Lillie’s Clefairy ex, with special synergies with their Trainers’ cards.',
+  mega: 'The main set has 132 cards and introduces Mega Pokémon ex such as Mega Lucario ex and Mega Gardevoir ex. It is the entry point to the newest era of the Pokémon TCG.',
+  flames: 'The main set has 94 cards and its star is Mega Charizard X ex, which has been in high demand among collectors since release.',
+  pokemongo: 'The main set has 78 cards featuring Pokémon known from the mobile game, such as Mewtwo VSTAR, Radiant Charizard or Dragonite V. It is an affordable set that suits new collectors too.',
+  lost: 'The main set has 196 cards. Besides Giratina VSTAR and the Lost Zone mechanic it contains the Trainer Gallery subset with illustrations of Pokémon and their Trainers.',
+  astral: 'The main set has 189 cards. It introduced Origin Forme Dialga and Palkia VSTAR, Radiant Pokémon and the Trainer Gallery subset.',
+  swshbase: 'The main set has 202 cards and introduced Pokémon V and VMAX such as Zacian V and Zamazenta V. It is the start of the whole Sword & Shield era.'
+};
+const ERA_POPIS_EN = {
+  sv: 'Scarlet & Violet is the 2023–2025 Pokémon TCG era based on the Pokémon Scarlet and Violet games. It introduced Pokémon ex cards and Tera Pokémon.',
+  mega: 'The Mega Evolution era started in 2025 and brought Mega Evolutions back to the Pokémon TCG.',
+  swsh: 'Sword & Shield is the 2020–2023 era inspired by the Pokémon Sword and Shield games, famous for Pokémon V, VMAX and VSTAR cards.',
+  sm: 'Sun & Moon is the 2017–2019 era based on the Pokémon Sun and Moon games, known for Pokémon GX cards.',
+  bw: 'Black & White is the 2011–2013 era based on the Pokémon Black and White games.'
+};
+const ERA_VICE_EN = {
+  sv: 'The era includes sets such as 151, Obsidian Flames, Temporal Forces, Shrouded Fable, Surging Sparks, Prismatic Evolutions and Journey Together. Its cards are the easiest to get today and suit both collectors and players.',
+  mega: 'The era started with the Mega Evolution base set, followed by Phantasmal Flames. Mega Pokémon ex are among the most striking cards of today’s Pokémon TCG.',
+  swsh: 'The era includes sets such as the Sword & Shield base set, Astral Radiance, Pokémon GO and Lost Origin. Pokémon V, VMAX and VSTAR cards are still popular with collectors.',
+  sm: 'The Sun & Moon era is known for Pokémon GX and Tag Team GX cards, which are now sought after mainly by collectors.',
+  bw: 'Cards from the Black & White era are older now and loved by collectors for their look and nostalgia.'
+};
+const SKUPINA_INFO_EN = 'For every card we list its condition – Near Mint (NM), Lightly Played (LP) or Moderately Played (MP) – and we sell only genuine cards. We ship with Packeta (Zásilkovna) across the Czech Republic (pick-up point 79 CZK, home delivery 109 CZK); in Brno you can pick up your order at the main railway station for free.';
+
+function produktyGridEn(items) {
+  return `<div class="mgrid">${items.map(s => `<a class="mcard" href="${SITE}/en/card/${s.slug}/">
+    <div class="im">${kartaImg(s.imgs[0], s.title, SITE + '/', ' loading="lazy"' + (vyprod(s) ? ' style="filter:grayscale(1);opacity:.75"' : ''))}</div>
+    <div class="t">${esc(s.title)}</div><div class="pr">${czk(s.price)}${vyprod(s) ? ' · sold out' : ''}</div></a>`).join('')}</div>`;
+}
+
+function skupinaPageEn(kind, key, label, items) {
+  const base = kind === 'era' ? 'era' : 'series';
+  const url = `${SITE}/en/${base}/${key}/`;
+  const skladem = items.filter(p => !vyprod(p));
+  const od = skladem.length ? Math.min(...skladem.map(p => p.price)) : null;
+  const nadpis = kind === 'era' ? `Pokémon cards from the ${label} era` : `${label} – Pokémon cards`;
+  const title = kind === 'era' ? `${label} era – Pokémon cards in stock | Volt Impact Cards` : `${label} cards – Pokémon singles and bulk | Volt Impact Cards`;
+  const popis = (kind === 'era' ? ERA_POPIS_EN[key] : SERIE_POPIS_EN[key]) || '';
+  const vice = (kind === 'era' ? ERA_VICE_EN[key] : SERIE_VICE_EN[key]) || '';
+  const desc = `${nadpis}: ${items.length} products${od !== null ? ' from ' + czk(od) : ''}. Genuine cards, pick-up in Brno, shipping across the Czech Republic.`;
+  const crumbs = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Shop', item: `${SITE}/en/` },
+      { '@type': 'ListItem', position: 2, name: 'Sets and eras', item: `${SITE}/en/series/` },
+      { '@type': 'ListItem', position: 3, name: label, item: url }
+    ]
+  };
+  const list = {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: nadpis,
+    itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/en/card/${p.slug}/`, name: p.title }))
+  };
+  const extraLd = `<script type="application/ld+json">${JSON.stringify(crumbs)}</script>
+<script type="application/ld+json">${JSON.stringify(list)}</script>`;
+  return head({ title, desc, url, img: `${SITE}/${items[0].imgs[0]}`, extraLd, lang: EN, alt: `${SITE}/${kind === 'era' ? 'era' : 'serie'}/${key}/` }) + `
+<div class="crumbs"><a href="${SITE}/en/">Shop</a> › <a href="${SITE}/en/series/">Sets and eras</a> › ${esc(label)}</div>
+<h1 style="margin-bottom:12px">${esc(nadpis)}</h1>
+<p class="desc" style="max-width:720px">${esc(popis)} We have ${skladem.length} ${skladem.length === 1 ? 'product' : 'products'} in stock${od !== null ? ' from ' + czk(od) : ''}.</p>
+<div class="more" style="margin-top:28px">${produktyGridEn(items)}</div>
+<div style="max-width:720px;margin-top:32px">
+  <h2 style="font-size:1.05rem;margin-bottom:10px">About ${kind === 'era' ? 'the ' + esc(label) + ' era' : esc(label)}</h2>
+  ${vice ? `<p class="desc">${esc(vice)}</p>` : ''}
+  <p class="desc">${esc(SKUPINA_INFO_EN)}</p>
+  <p class="desc"><a href="${SITE}/en/series/" style="color:var(--yellow)">All sets and eras</a> · <a href="${SITE}/en/card/" style="color:var(--yellow)">All cards</a></p>
+</div>
+` + footEn;
+}
+
+function serieIndexPageEn(serie, ery) {
+  const url = `${SITE}/en/series/`;
+  const radek = (base, key, label, n) => `<a href="${SITE}/en/${base}/${key}/">${esc(label)} – ${n} ${n === 1 ? 'product' : 'products'}</a>`;
+  return head({ title: 'Pokémon cards by set and era | Volt Impact Cards', desc: 'Pokémon cards sorted by set and era – Scarlet & Violet, Mega Evolution, Sword & Shield and more. Genuine cards in stock.', url, img: `${SITE}/img/logo.png`, lang: EN, alt: `${SITE}/serie/` }) + `
+<div class="crumbs"><a href="${SITE}/en/">Shop</a> › Sets and eras</div>
+<h1 style="margin-bottom:18px">Pokémon cards by set and era</h1>
+<h2 style="font-size:1.05rem;margin:18px 0 10px;color:var(--yellow)">Eras</h2>
+<div class="catlist">${ery.map(e => radek('era', e.key, e.label, e.items.length)).join('\n')}</div>
+<h2 style="font-size:1.05rem;margin:26px 0 10px;color:var(--yellow)">Sets</h2>
+<div class="catlist">${serie.map(s => radek('series', s.key, s.label, s.items.length)).join('\n')}</div>
+` + footEn;
+}
+
+// ── zápis produktů, katalogu, sérií a ér ──
+for (const dir of ['en/card', 'en/series', 'en/era']) if (existsSync(dir)) await rm(dir, { recursive: true, force: true });
+await mkdir('en/card', { recursive: true });
+for (const p of allEn) {
+  const similar = allEn.filter(x => x.slug !== p.slug && x.series === p.series && x.stock !== 0).slice(0, 4);
+  await mkdir(`en/card/${p.slug}`, { recursive: true });
+  await zapisEn(`en/card/${p.slug}/index.html`, productPageEn(p, similar));
+}
+await zapisEn('en/card/index.html', catalogPageEn(allEn));
+const enItems = items => items.map(i => allEn.find(x => x.slug === i.slug) || enP(i));
+for (const s of serieList) {
+  await mkdir(`en/series/${s.key}`, { recursive: true });
+  await zapisEn(`en/series/${s.key}/index.html`, skupinaPageEn('serie', s.key, s.label, seradit(enItems(s.items))));
+}
+for (const e of eraList) {
+  await mkdir(`en/era/${e.key}`, { recursive: true });
+  await zapisEn(`en/era/${e.key}/index.html`, skupinaPageEn('era', e.key, e.label, seradit(enItems(e.items))));
+}
+await zapisEn('en/series/index.html', serieIndexPageEn(serieList, eraList));
+
+// ── právní dokumenty v angličtině (závazná je česká verze) ──
+const PRODEJCE_BLOK_EN = `<div class="box">
+  <p><b>${SELLER.jmeno}</b>${SELLER.adresa ? '<br/>' + esc(SELLER.adresa) + ', Czech Republic' : ''}<br/>
+  Company ID (IČO): ${seller('ico')}<br/>
+  E-mail: <a href="mailto:${MAIL}">${MAIL}</a><br/>
+  Phone: +420 605 886 256<br/>
+  ${SELLER.dph ? '' : 'Not a VAT payer.'}</p>
+  <p style="margin:0">The seller is not registered in the Commercial Register; the seller is registered in the Trade Register kept by the competent trade licensing office.</p>
+</div>`;
+const PRAVNI_POZNAMKA = '<p class="upd" style="margin-bottom:14px">This is an English translation provided for convenience. In case of any discrepancy, the Czech version prevails.</p>';
+
+const OP_EN = `
+<h1>Terms and conditions</h1>
+${PRAVNI_POZNAMKA}
+<p>These terms and conditions govern the sale of Pokémon TCG collectible cards through the website <a href="${SITE}/en/">voltimpactcards.com</a> (the “website”).</p>
+
+<h2>1. Seller</h2>
+${PRODEJCE_BLOK_EN}
+
+<h2>2. Orders and conclusion of the purchase contract</h2>
+<p>You add goods to the cart and send the order using the form on the website. By sending the order you confirm that you have read these terms and conditions. The purchase contract is concluded when the seller confirms receipt of the order to the e-mail address you provided.</p>
+<p>The offer of goods is for information; each card is usually in stock as a single piece. If goods are not available, the seller will contact you without undue delay and, where applicable, refund any payment received in full.</p>
+
+<h2>3. Prices and payment</h2>
+<p>Prices on the website are final and in Czech crowns (CZK). The seller ${SELLER.dph ? 'is' : 'is not'} a VAT payer.</p>
+<p>The only payment method is a <b>bank transfer</b> to account <b>${SELLER.ucet}</b> (IBAN CZ04 3030 0000 0034 2926 4010). The payment reference (variable symbol) is the order number, which is shown after the order is sent and also sent to you by e-mail.</p>
+<p>Payment is due within <b>7 calendar days</b> of the order confirmation. If the payment is not received by then, the order lapses and the goods return to the offer.</p>
+
+<h2>4. Delivery</h2>
+<table>
+  <tr><th>Method</th><th>Price</th><th>Delivery time</th></tr>
+  <tr><td>Packeta (Zásilkovna) – pick-up point / Z-BOX</td><td>79 CZK</td><td>usually 1–2 working days after dispatch</td></tr>
+  <tr><td>Packeta (Zásilkovna) – home delivery</td><td>109 CZK</td><td>usually 1–2 working days after dispatch</td></tr>
+  <tr><td>Pick-up in person – Brno main railway station</td><td>free</td><td>by arrangement, after the payment arrives</td></tr>
+</table>
+<p>We deliver within the Czech Republic only. The seller dispatches the parcel within 3 working days after the payment arrives. Parcels are standard, up to 5 kg. Goods are packed so that the cards are not damaged in transit.</p>
+<p>The risk of damage to the goods passes to the buyer upon receipt.</p>
+
+<h2>5. Withdrawal within 14 days</h2>
+<p>If you are a consumer, you have the right to withdraw from the contract without giving a reason within <b>14 days</b> of receiving the goods. Details and a model form are on the page <a href="${SITE}/en/withdrawal/">Withdrawal from the contract</a>.</p>
+
+<h2>6. Rights from defective performance and complaints</h2>
+<p>The seller is responsible for the goods being free of defects on receipt and matching their description, in particular the stated card condition (Near Mint, Lightly Played, Moderately Played). A consumer can exercise rights from defective performance within 24 months of receipt; for goods sold as used, this does not cover wear corresponding to the stated condition or defects for which a lower price was agreed.</p>
+<p>Send complaints by e-mail to <a href="mailto:${MAIL}">${MAIL}</a>, stating the order number, a description of the defect and photos. The seller will handle the complaint within 30 days.</p>
+
+<h2>7. Out-of-court dispute resolution</h2>
+<p>The <b>Czech Trade Inspection Authority</b> (Česká obchodní inspekce), Štěpánská 796/44, 110 00 Prague 1, <a href="https://www.coi.cz" target="_blank" rel="noopener">www.coi.cz</a>, form at <a href="https://adr.coi.cz" target="_blank" rel="noopener">adr.coi.cz</a>, is competent for out-of-court resolution of consumer disputes. It also supervises compliance with the Consumer Protection Act.</p>
+
+<h2>8. Personal data</h2>
+<p>The processing of personal data is described in a separate document, <a href="${SITE}/en/privacy/">Privacy policy</a>.</p>
+
+<h2>9. Final provisions</h2>
+<p>Matters not governed by these terms are governed by the laws of the Czech Republic, in particular Act No. 89/2012 Coll., the Civil Code, and Act No. 634/1992 Coll., on Consumer Protection.</p>
+`;
+
+const GDPR_EN = `
+<h1>Privacy policy</h1>
+${PRAVNI_POZNAMKA}
+<p>This document describes how the personal data of customers of voltimpactcards.com are processed under Regulation (EU) 2016/679 (GDPR).</p>
+
+<h2>Data controller</h2>
+${PRODEJCE_BLOK_EN}
+
+<h2>What data we process and why</h2>
+<table>
+  <tr><th>Data</th><th>Purpose</th><th>Legal basis</th><th>Retention</th></tr>
+  <tr><td>Name, e-mail, phone, delivery address or pick-up point</td><td>Processing the order, delivery, communication</td><td>Performance of a contract</td><td>For the duration of the order</td></tr>
+  <tr><td>Order and payment details</td><td>Record keeping and tax obligations</td><td>Legal obligation</td><td>As required by law, usually 10 years</td></tr>
+  <tr><td>Name, rating and review text, optionally order number (not published)</td><td>Publishing the review on the website</td><td>Consent</td><td>Until consent is withdrawn; we remove the review on request</td></tr>
+</table>
+
+<h2>Who we share data with</h2>
+<ul>
+  <li><b>Zásilkovna s.r.o. (Packeta)</b> – delivery of the parcel (name, address or pick-up point, phone, e-mail)</li>
+  <li><b>Netlify, Inc.</b> – website hosting and delivery of the order and review forms</li>
+  <li><b>Google Ireland Limited</b> – measuring ad effectiveness, only with your cookie consent</li>
+  <li>Where applicable, an accountant or tax advisor to the extent necessary for record keeping</li>
+</ul>
+<p>We do not sell your data or pass it on to third parties for marketing purposes.</p>
+
+<h2>Your rights</h2>
+<p>You have the right:</p>
+<ul>
+  <li>to access your data and obtain a copy</li>
+  <li>to have inaccurate data corrected</li>
+  <li>to erasure, if the data are no longer needed and there is no legal obligation to keep them</li>
+  <li>to restriction of processing and to data portability</li>
+  <li>to object to processing</li>
+  <li>to lodge a complaint with the <a href="https://www.uoou.cz" target="_blank" rel="noopener">Office for Personal Data Protection</a> (Úřad pro ochranu osobních údajů)</li>
+</ul>
+<p>You can contact us at any time at <a href="mailto:${MAIL}">${MAIL}</a>.</p>
+
+<h2>Cookies and ad measurement</h2>
+<p>The website uses the <b>Google Ads (gtag.js)</b> measurement code of Google Ireland Limited, which shows us how many visits and orders our ads bring. It may store cookies in your browser.</p>
+<p>We <b>do not run these cookies without your consent</b>. On your first visit a bar is shown where you accept or decline; until then measurement is set to denied (Consent Mode). The website stores your choice in your browser’s local storage, and you can change it at any time by clearing the site data in your browser.</p>
+<p>Declining does not limit your purchase in any way – you can complete the order in full.</p>
+<p>The cart contents are stored only in your browser’s local storage (localStorage) and are not sent anywhere until you send the order yourself. This is not a cookie and is not used for measurement.</p>
+`;
+
+const ODSTOUPENI_EN = `
+<h1>Withdrawal from the contract</h1>
+${PRAVNI_POZNAMKA}
+<p>If you are a consumer, you have the right to withdraw from the purchase contract without giving a reason within <b>14 days</b> of the day on which you or a third party designated by you took possession of the goods.</p>
+
+<h2>How to withdraw</h2>
+<ol>
+  <li>Within 14 days, send a clear statement to <a href="mailto:${MAIL}">${MAIL}</a> – you can use the model form below.</li>
+  <li>Send back or hand over the goods no later than 14 days after withdrawal. The buyer bears the cost of returning the goods.</li>
+  <li>We will refund the money (including delivery costs up to the cheapest delivery method offered) within 14 days of withdrawal, but not before we receive the returned goods or proof that they have been sent. We refund to the account the payment came from.</li>
+</ol>
+<p>Return the goods undamaged and in their original condition. You are liable for any reduction in value resulting from handling the goods other than what is necessary to establish their nature and characteristics.</p>
+
+<h2>Model withdrawal form</h2>
+<div class="box">
+<p style="white-space:pre-line">To: ${SELLER.jmeno}, ${MAIL}
+
+I hereby give notice that I withdraw from the contract for the purchase of the following goods:
+
+Order number: ……………………………
+Ordered on / received on: ……………………………
+Name of consumer: ……………………………
+Address of consumer: ……………………………
+Bank account for the refund: ……………………………
+
+Date: ……………………………
+Signature (only if this form is sent on paper): ……………………………</p>
+</div>
+`;
+
+const LEGAL_EN = [
+  ['terms', 'obchodni-podminky', 'Terms and conditions', 'Terms and conditions for buying Pokémon TCG collectible cards – ordering, bank transfer payment, Packeta delivery, 14-day withdrawal and complaints.', OP_EN],
+  ['privacy', 'ochrana-osobnich-udaju', 'Privacy policy', 'How we process customers’ personal data under the GDPR – what data, why, who we share it with and what rights you have.', GDPR_EN],
+  ['withdrawal', 'odstoupeni-od-smlouvy', 'Withdrawal from the contract', 'Information about the consumer’s right to withdraw from the contract within 14 days, including a model form.', ODSTOUPENI_EN]
+];
+for (const [slug, csSlug, title, desc, body] of LEGAL_EN) {
+  await mkdir(`en/${slug}`, { recursive: true });
+  await zapisEn(`en/${slug}/index.html`,
+    head({ title: `${title} | Volt Impact Cards`, desc, url: `${SITE}/en/${slug}/`, img: `${SITE}/img/logo.png`, lang: EN, alt: `${SITE}/${csSlug}/` })
+      .replace('</style>', LEGAL_CSS + '</style>') + `
+<div class="crumbs"><a href="${SITE}/en/">Shop</a> › ${esc(title)}</div>
+<div class="doc">
+${body}
+<p class="upd">Effective from 31 October 2026.</p>
+</div>
+` + footEn);
+}
+
+// ── anglická domovská stránka ──
+if (existsSync('index.html')) {
+  const EN_HOME = (await import('./i18n/en-home.mjs')).default;
+  // česká stránka je už upravená typografií – nezlomitelné mezery vrátíme na obyčejné, aby seděl slovník
+  let en = (await readFile('index.html', 'utf8')).replace(/ /g, ' ');
+  // předvykreslené produkty a recenze vložíme až po překladu (jsou to data, ne texty stránky)
+  const bloky = {};
+  en = en.replace(/<!--(PRERENDER:\w+|RECENZE-SOUHRN|RECENZE)-->[\s\S]*?<!--\/\1-->/g, (m, k) => { bloky[k] = true; return `<!--${k}-->@@${k}@@<!--/${k}-->`; });
+  const nenalezeno = [];
+  for (const [cs, enTxt] of [...EN_HOME].sort((a, b) => b[0].length - a[0].length)) {
+    if (!en.includes(cs)) { nenalezeno.push(cs.slice(0, 60)); continue; }
+    en = en.split(cs).join(enTxt);
+  }
+  if (nenalezeno.length) console.warn(`EN domovská stránka – nenalezené texty (${nenalezeno.length}):\n  ` + nenalezeno.join('\n  '));
+
+  const prerenderEn = (p, i) => {
+    const so = vyprod(p);
+    const ft = p.featured === true && !so;
+    const odkaz = `<a class="card-link" href="/en/card/${p.slug}/">${esc(p.title)}</a>`;
+    const img = kartaImg(p.imgs[0], p.title, '/', i < 4 ? '' : ' loading="lazy"');
+    const soldout = so ? '<div class="soldout-overlay"><span>Sold out</span></div>' : '';
+    const featured = ft ? '<span class="featured-badge">⭐ Recommended</span>' : '';
+    const sklad = so ? 'Sold out' : p.stock + ' pcs';
+    const cena = `${Number(p.price).toLocaleString('en-US')} <small>CZK</small>`;
+    if (p.group === 'singles') return `<div class="single-card prerendered${so ? ' soldout' : ''}${ft ? ' featured' : ''}">
+    <div class="single-img-wrap">${img}${featured}${soldout}<span class="stock-badge${so ? ' soldout-badge' : ''}">${sklad}</span></div>
+    <div class="single-info"><h3>${odkaz}</h3><div class="single-price">${czk(p.price)}</div></div>
+  </div>`;
+    if (p.group === 'decks') return `<div class="deck-card prerendered${so ? ' soldout' : ''}${ft ? ' featured' : ''}">
+    <div class="deck-img-wrap">${img}${soldout}${featured}<span class="deck-stock-badge${so ? ' soldout-badge' : ''}">${sklad}</span><span class="deck-type-badge">${esc(p.seriesLabel || 'Deck')}</span></div>
+    <div class="deck-info"><h3>${odkaz}</h3><div class="deck-price">${cena}</div></div>
+  </div>`;
+    return `<div class="product-card prerendered${so ? ' soldout' : ''}${ft ? ' featured' : ''}">
+    <div class="product-img-wrap">${img}${soldout}${featured}<span class="stock-badge${so ? ' soldout-badge' : ''}">${sklad}</span><span class="product-type-badge">${esc(p.seriesLabel || '')}</span></div>
+    <div class="product-info"><h3>${odkaz}</h3><div class="product-price">${cena}</div></div>
+  </div>`;
+  };
+  for (const skupina of ['bulks', 'decks', 'singles']) {
+    const items = poradi(allEn.filter(p => p.group === skupina));
+    const html = items.length ? '\n' + items.map((p, i) => prerenderEn(p, skupina === 'bulks' ? i : 99)).join('\n') + '\n'
+      : (skupina === 'decks' ? '<p style="color:var(--grey);font-size:0.9rem;">No decks yet – coming soon!</p>' : '');
+    en = en.replace(`@@PRERENDER:${skupina}@@`, html);
+  }
+  // recenze – texty zákazníků zůstávají v původním jazyce
+  let rec = [];
+  try { rec = JSON.parse(await readFile('reviews.json', 'utf8')); } catch {}
+  rec = (Array.isArray(rec) ? rec : []).filter(r => r && r.text)
+    .map(r => ({ ...r, hodnoceni: Math.min(5, Math.max(1, Number(r.hodnoceni) || 5)) }))
+    .sort((a, b) => String(b.datum || '').localeCompare(String(a.datum || '')));
+  const hv = n => `<span class="rev-stars" aria-label="${n} of 5 stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(5 - n)}</span></span>`;
+  const datumEn = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${+m[3]} ${['January','February','March','April','May','June','July','August','September','October','November','December'][+m[2] - 1]} ${m[1]}` : ''; };
+  let souhrnEn = '<p class="rev-sum">No reviews yet.</p>';
+  let kartyEn = '<p class="rev-empty">Bought from us? We would love it if you wrote the first review.</p>';
+  if (rec.length) {
+    const prumer = rec.reduce((s, r) => s + r.hodnoceni, 0) / rec.length;
+    souhrnEn = `<p class="rev-sum">${hv(Math.round(prumer))} <b>${prumer.toFixed(1)}</b> of 5 · ${rec.length} ${rec.length === 1 ? 'review' : 'reviews'}</p>`;
+    kartyEn = '\n' + rec.map(r => `<figure class="rev-card">
+  ${hv(r.hodnoceni)}
+  <blockquote lang="${/[áčďéěíňóřšťúůýž]/i.test(r.text) ? 'cs' : 'en'}">${esc(r.text)}</blockquote>
+  <figcaption><b>${esc(r.jmeno || 'Customer')}</b>${datumEn(r.datum) ? ' · ' + datumEn(r.datum) : ''}</figcaption>
+</figure>`).join('\n') + '\n';
+  }
+  en = en.replace('@@RECENZE-SOUHRN@@', souhrnEn).replace('@@RECENZE@@', kartyEn);
+  await mkdir('en', { recursive: true });
+  await zapisEn('en/index.html', en);
+}
+
+const EN_URLS = [
+  { loc: `${SITE}/en/`, pri: '0.9', freq: 'weekly' },
+  { loc: `${SITE}/en/card/`, pri: '0.6', freq: 'weekly' },
+  ...allEn.map(p => ({ loc: `${SITE}/en/card/${p.slug}/`, pri: '0.5', freq: 'monthly' })),
+  { loc: `${SITE}/en/series/`, pri: '0.5', freq: 'weekly' },
+  ...serieList.map(s => ({ loc: `${SITE}/en/series/${s.key}/`, pri: '0.6', freq: 'weekly' })),
+  ...eraList.map(e => ({ loc: `${SITE}/en/era/${e.key}/`, pri: '0.6', freq: 'weekly' })),
+  ...LEGAL_EN.map(([s]) => ({ loc: `${SITE}/en/${s}/`, pri: '0.2', freq: 'yearly' }))
+];
+console.log(`Anglická verze: ${allEn.length} produktů + katalog + ${serieList.length} sérií + ${eraList.length} ér + 3 právní dokumenty + domovská stránka.`);
+
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
   { loc: `${SITE}/`, pri: '1.0', freq: 'weekly' },
@@ -879,7 +1371,8 @@ const urls = [
   { loc: `${SITE}/serie/`, pri: '0.7', freq: 'weekly' },
   ...serieList.map(s => ({ loc: `${SITE}/serie/${s.key}/`, pri: '0.8', freq: 'weekly' })),
   ...eraList.map(e => ({ loc: `${SITE}/era/${e.key}/`, pri: '0.8', freq: 'weekly' })),
-  ...LEGAL_SLUGS.map(s => ({ loc: `${SITE}/${s}/`, pri: '0.3', freq: 'yearly' }))
+  ...LEGAL_SLUGS.map(s => ({ loc: `${SITE}/${s}/`, pri: '0.3', freq: 'yearly' })),
+  ...EN_URLS
 ];
 await writeFile('sitemap.xml',
 `<?xml version="1.0" encoding="UTF-8"?>

@@ -51,6 +51,7 @@ export function zpravaProZakaznika(o) {
 export function zpravaProProdejce(o) {
   return `<div style="font-family:Arial,Helvetica,sans-serif;color:#1a1a1a">
   <h2>Nová objednávka ${esc(o.cislo)} – ${esc(o.celkem)}</h2>
+  ${o.jazyk === 'en' ? '<p style="background:#eef4ff;padding:6px 10px;border-radius:6px;display:inline-block">🇬🇧 Objednávka z anglické verze webu – zákazníkovi odpovídejte anglicky. Faktura mu odešla anglicky.</p>' : ''}
   <p><b>${esc(o.jmeno)}</b><br/>${esc(o.email)}<br/>${esc(o.telefon)}</p>
   <p>Doprava: ${esc(o.doprava)} (${esc(o.dopravaCena)})<br/>
   ${o.vydejniMisto ? 'Výdejní místo: ' + esc(o.vydejniMisto) + '<br/>' : ''}
@@ -94,7 +95,10 @@ export function fakturaZObjednavky(o) {
     celkem,
     iban: IBAN,
     qr: 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=0&data=' + encodeURIComponent(spd),
-    poznamka: (o.doprava || '') + (o.casSetkani ? ' · Preferovaný čas: ' + o.casSetkani : '') + (o.poznamka ? ' · Poznámka: ' + o.poznamka : '')
+    jazyk: o.jazyk === 'en' ? 'en' : 'cs',
+    poznamka: o.jazyk === 'en'
+      ? (o.doprava || '') + (o.casSetkani ? ' · Preferred time: ' + o.casSetkani : '') + (o.poznamka ? ' · Note: ' + o.poznamka : '') + ' · Payment within 7 days. We ship once the payment arrives.'
+      : (o.doprava || '') + (o.casSetkani ? ' · Preferovaný čas: ' + o.casSetkani : '') + (o.poznamka ? ' · Poznámka: ' + o.poznamka : '')
   };
 }
 
@@ -117,14 +121,14 @@ export default async (req) => {
       from: `"Volt Impact Cards" <${cfg.from}>`,
       to: o.email,
       replyTo: cfg.from,
-      subject: `Faktura ${faktura.cislo} – objednávka ${o.cislo}`,
+      subject: o.jazyk === 'en' ? `Invoice ${faktura.cislo} – order ${o.cislo} | Volt Impact Cards` : `Faktura ${faktura.cislo} – objednávka ${o.cislo}`,
       html: fakturaHtml(faktura)
     });
     await t.sendMail({
       from: `"Volt Impact Cards" <${cfg.from}>`,
       to: kopieProProdejce(cfg),
       replyTo: o.email,
-      subject: `Nová objednávka ${o.cislo} – ${o.celkem}`,
+      subject: `Nová objednávka ${o.cislo} – ${o.celkem}${o.jazyk === 'en' ? ' (EN)' : ''}`,
       html: zpravaProProdejce(o)
     });
     return Response.json({ ok: true, kanal: cfg.kanal });

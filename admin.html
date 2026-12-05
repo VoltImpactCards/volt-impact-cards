@@ -258,6 +258,13 @@
         <label>Popis</label>
         <textarea id="f-desc" rows="3"></textarea>
       </div>
+      <details class="form-group" id="en-box" style="border:1px solid var(--border2);border-radius:10px;padding:10px 12px">
+        <summary style="cursor:pointer;font-size:0.85rem;font-weight:700">🇬🇧 Anglická verze webu (nepovinné)</summary>
+        <div style="font-size:0.78rem;opacity:.7;margin:8px 0 10px">Když pole necháš prázdná, na anglickém webu se zobrazí český text (stav karty a „originální karty“ se přeloží samy). Když změníš český popis, uprav i anglický.</div>
+        <div class="form-group"><label>Název anglicky</label><input type="text" id="f-title-en" placeholder="např. Japanese Bulk (500 pcs) – jen když se liší od českého"/></div>
+        <div class="form-group"><label>Popis anglicky</label><textarea id="f-desc-en" rows="3"></textarea></div>
+        <div class="form-group" style="margin-bottom:0"><label>Vlastnosti anglicky (každá na nový řádek)</label><textarea id="f-feat-en" rows="3" placeholder="Near Mint (NM) condition&#10;Genuine undamaged cards"></textarea></div>
+      </details>
       <div class="form-group">
         <label>Stav karty</label>
         <select id="f-condition">
@@ -671,6 +678,10 @@ function openEditModal(tab, idx) {
   document.getElementById('f-featured').value = p.featured === true ? 'yes' : 'no';
   document.getElementById('f-era').value   = p.era || 'sv';
   document.getElementById('f-desc').value  = p.desc || '';
+  document.getElementById('f-title-en').value = p.titleEn || '';
+  document.getElementById('f-desc-en').value  = p.descEn || '';
+  document.getElementById('f-feat-en').value  = (p.featuresEn || []).join('\n');
+  document.getElementById('en-box').open = !!(p.titleEn || p.descEn || (p.featuresEn || []).length);
 
   const serEl = document.getElementById('f-series');
   serEl.value = p.series || 'mix';
@@ -695,6 +706,10 @@ function openAddModal() {
   document.getElementById('f-featured').value = 'no';
   document.getElementById('f-era').value   = 'sv';
   document.getElementById('f-desc').value  = '';
+  document.getElementById('f-title-en').value = '';
+  document.getElementById('f-desc-en').value  = '';
+  document.getElementById('f-feat-en').value  = '';
+  document.getElementById('en-box').open = false;
   document.getElementById('f-series').value = currentTab === 'decks' ? 'decks' : 'sv151';
   document.getElementById('f-era').value = SERIES_ERA[document.getElementById('f-series').value] || 'sv';
   renderFeatures([]);
@@ -864,7 +879,7 @@ async function nactiObjednavky() {
         jmeno: d.jmeno || '', email: d.email || '', telefon: d.telefon || '',
         doprava: d.doprava || '', dopravaCena: d['doprava-cena'] || '',
         misto: d['vydejni-misto'] || d.adresa || '',
-        polozky: d.polozky || '', celkem: d.celkem || '', poznamka: d.poznamka || ''
+        polozky: d.polozky || '', celkem: d.celkem || '', poznamka: d.poznamka || '', jazyk: d.jazyk || 'cs'
       };
     }).filter(o => o.cislo);
     renderObjednavky();
@@ -999,6 +1014,7 @@ function parsePolozky(text) {
 }
 
 function novaFaktura(predvyplneno) {
+  window._faktJazyk = (predvyplneno && predvyplneno.jazyk) || 'cs'; // anglická objednávka → anglická faktura
   editFaktIdx = -1;
   const o = predvyplneno || {};
   const g = id => document.getElementById(id);
@@ -1046,6 +1062,7 @@ function vystavFakturu() {
   if (!g('f-odb-jmeno')) { toast('Vyplň odběratele', 'err'); return; }
 
   const f = {
+    jazyk: window._faktJazyk || 'cs',
     cislo: g('f-cislo'), vs: g('f-vs') || g('f-cislo'),
     vystaveni: g('f-vystaveni'), splatnost: g('f-splatnost'),
     odberatel: { jmeno: g('f-odb-jmeno'), adresa: g('f-odb-adresa'), email: g('f-odb-email'), telefon: g('f-odb-telefon') },
@@ -1327,6 +1344,11 @@ function saveProduct() {
   const series = document.getElementById('f-series').value;
   const desc  = document.getElementById('f-desc').value.trim();
   const features = getFeatures();
+  // anglická verze – prázdné pole = na anglickém webu se použije český text
+  const titleEn = document.getElementById('f-title-en').value.trim() || undefined;
+  const descEn = document.getElementById('f-desc-en').value.trim() || undefined;
+  const featEn = document.getElementById('f-feat-en').value.split('\n').map(x => x.trim()).filter(Boolean);
+  const featuresEn = featEn.length ? featEn : undefined;
 
   if (!title) { toast('Zadej název produktu', 'err'); return; }
   if (!editImgs.length) { toast('Přidej alespoň jednu fotku', 'err'); return; }
@@ -1338,7 +1360,8 @@ function saveProduct() {
     title, price, stock, series, era,
     seriesLabel: seriesLabels[series] || series,
     type: tab === 'bulks' ? 'Bulk' : tab === 'singles' ? 'Single' : 'Deck',
-    desc, features, featured
+    desc, features, featured,
+    titleEn, descEn, featuresEn
   };
 
   if (idx === -1) {

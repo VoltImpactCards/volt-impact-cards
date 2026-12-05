@@ -24,10 +24,13 @@
   <title>Volt Impact Cards – Prodej Pokémon karet | Bulk sety, singl karty, decky</title>
   <meta name="description" content="Prodej Pokémon TCG karet – bulk sety, singl karty a hotové decky skladem. Objednávejte online, platba převodem, doprava Zásilkovnou nebo osobní předání v Brně." />
   <link rel="canonical" href="https://voltimpactcards.com/" />
+  <link rel="alternate" hreflang="cs" href="https://voltimpactcards.com/" />
+  <link rel="alternate" hreflang="en" href="https://voltimpactcards.com/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://voltimpactcards.com/" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#080810" />
-  <link rel="icon" type="image/png" href="img/logo_nav.png" />
-  <link rel="apple-touch-icon" href="img/logo.png" />
+  <link rel="icon" type="image/png" href="/img/logo_nav.png" />
+  <link rel="apple-touch-icon" href="/img/logo.png" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -131,6 +134,9 @@
     nav ul { list-style: none; display: flex; gap: 8px; margin-left: auto; }
     nav ul a { color: var(--grey); text-decoration: none; font-size: 0.85rem; font-weight: 500; padding: 6px 14px; border-radius: 20px; transition: color .2s, background .2s; }
     nav ul a:hover { color: var(--white); background: var(--surface2); }
+    .lang-switch { margin-left: 12px; color: var(--grey); text-decoration: none; font-size: 0.78rem; font-weight: 800;
+      letter-spacing: .5px; border: 1px solid var(--border2); border-radius: 999px; padding: 6px 11px; transition: color .2s, border-color .2s; }
+    .lang-switch:hover { color: var(--yellow); border-color: rgba(245,197,24,0.5); }
     .nav-cart {
       position: relative; display: flex; align-items: center; gap: 8px;
       background: var(--surface2); border: 1px solid var(--border2); border-radius: 999px;
@@ -828,7 +834,8 @@
     }
     @media (max-width: 480px) {
       nav ul { display: none; }
-      .nav-cart { margin-left: auto; padding: 7px 12px; font-size: 0.78rem; }
+      .lang-switch { margin-left: auto; padding: 6px 10px; }
+      .nav-cart { margin-left: 8px; padding: 7px 12px; font-size: 0.78rem; }
       .nav-cart-sum { display: none; }
       .stats-bar { margin: 32px 0 0; border-radius: 0; border-left: none; border-right: none; }
     }
@@ -887,7 +894,7 @@
 <!-- ── NAVBAR ── -->
 <nav>
   <a href="#" class="nav-logo">
-    <img src="img/logo_nav.png" alt="Volt Impact Cards" width="28" height="40" onerror="this.style.display='none'"/>
+    <img src="/img/logo_nav.png" alt="Volt Impact Cards" width="28" height="40" onerror="this.style.display='none'"/>
     <span class="nav-logo-text">Volt Impact <span>Cards</span></span>
   </a>
   <ul>
@@ -896,6 +903,7 @@
     <li><a href="#singles">Singl</a></li>
     <li><a href="#kontakt">Kontakt</a></li>
   </ul>
+  <a class="lang-switch" href="/en/" hreflang="en" lang="en" title="English version">EN</a>
   <button class="nav-cart" id="nav-cart" type="button" onclick="openCart()" aria-label="Zobrazit košík">
     <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
     Košík<span class="nav-cart-sum" id="nav-cart-sum"></span>
@@ -905,7 +913,7 @@
 
 <!-- ── HERO ── -->
 <section class="hero">
-  <img class="hero-logo" src="img/logo.png" alt="Volt Impact Cards" width="240" height="240" fetchpriority="high" onerror="this.style.display='none'"/>
+  <img class="hero-logo" src="/img/logo.png" alt="Volt Impact Cards" width="240" height="240" fetchpriority="high" onerror="this.style.display='none'"/>
   <div class="hero-tag">
     <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"><circle cx="4" cy="4" r="4"/></svg>
     Pokémon TCG
@@ -1696,13 +1704,14 @@
   <input type="text" name="doprava-cena"/>
   <input type="text" name="celkem"/>
   <textarea name="poznamka"></textarea>
+  <input type="text" name="jazyk"/>
 </form>
 
 <!-- ── FOOTER ── -->
 <footer id="kontakt">
   <div class="footer-inner">
     <div class="footer-logo">
-      <img src="img/logo_nav.png" alt="Volt Impact Cards" width="28" height="40" onerror="this.style.display='none'"/>
+      <img src="/img/logo_nav.png" alt="Volt Impact Cards" width="28" height="40" onerror="this.style.display='none'"/>
       <span class="footer-logo-text">Volt Impact <span>Cards</span></span>
     </div>
     <p class="footer-tagline">Pokémon TCG – Brno a celá ČR</p>
@@ -1768,14 +1777,14 @@ function buildImgD(imgs) {
   track.style.transition = 'none';
   track.style.transform = 'translateX(0)';
   track.innerHTML = imgs.map(src => lzeZmensit(src)
-    ? `<img class="modal-slide" src="${vimg(src,'l')}" data-orig="${src}" ${IMG_FALLBACK} alt="" onclick="openLightbox(this.dataset.orig, this.alt)"/>`
-    : `<img class="modal-slide" src="${src}" alt="" onclick="openLightbox(this.src, this.alt)"/>`
+    ? `<img class="modal-slide" src="${vimg(src,'l')}" data-orig="${abs(src)}" ${IMG_FALLBACK} alt="" onclick="openLightbox(this.dataset.orig, this.alt)"/>`
+    : `<img class="modal-slide" src="${abs(src)}" alt="" onclick="openLightbox(this.src, this.alt)"/>`
   ).join('');
   requestAnimationFrame(() => { track.style.transition = 'transform .3s ease'; });
   const hasMultiple = imgs.length > 1;
   const thumbs = document.getElementById('modal-thumbs');
   thumbs.innerHTML = hasMultiple
-    ? imgs.map((src,i) => `<img class="modal-thumb${i===0?' active':''}" src="${vimg(src,'s')}" data-orig="${src}" ${IMG_FALLBACK} alt="" onclick="selectImg(${i})"/>`).join('')
+    ? imgs.map((src,i) => `<img class="modal-thumb${i===0?' active':''}" src="${vimg(src,'s')}" data-orig="${abs(src)}" ${IMG_FALLBACK} alt="" onclick="selectImg(${i})"/>`).join('')
     : '';
   thumbs.style.display = hasMultiple ? 'flex' : 'none';
   const prevBtn = document.getElementById('modal-nav-prev');
@@ -1810,7 +1819,7 @@ function openModal(data) {
   const mn = document.getElementById('modal-new');
   if (mn) mn.style.display = data.isnew === true ? 'inline-flex' : 'none';
   document.getElementById('modal-title').textContent = data.title;
-  document.getElementById('modal-price').innerHTML = Number(data.price).toLocaleString('cs-CZ').replace(/\s/g, '&nbsp;') + '&nbsp;<small>Kč</small>';
+  document.getElementById('modal-price').innerHTML = cislo(data.price) + '&nbsp;<small>' + CUR + '</small>';
   document.getElementById('modal-desc').innerHTML = typo(data.desc);
 
   // Badges
@@ -1839,7 +1848,7 @@ function openModal(data) {
 
 function productLink(slug) {
   const base = location.origin && location.origin !== 'null' ? location.origin : 'https://voltimpactcards.com';
-  return base + '/karta/' + slug + '/';
+  return base + PATH_CARD + slug + '/';
 }
 
 function openFromHash() {
@@ -1987,7 +1996,7 @@ function lightboxNav(dir) {
   selectImg(_modalIdx + dir);
   const img = document.getElementById('lightbox-img');
   img.style.opacity = '0';
-  setTimeout(() => { img.src = _modalImgs[_modalIdx]; img.style.opacity = '1'; }, 120);
+  setTimeout(() => { img.src = abs(_modalImgs[_modalIdx]); img.style.opacity = '1'; }, 120);
   updateLightboxCounter();
 }
 
@@ -2017,10 +2026,12 @@ const NEW_BADGE = '<span class="new-badge">Novinka</span>';
    Když verze chybí, obrázek si přes onerror načte originál. */
 const IMG_FALLBACK = `onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig"`;
 function lzeZmensit(src) { return /^img\/[^\/]+\.(jpe?g|png)$/i.test(src || ''); }
-function vimg(src, v) { return lzeZmensit(src) ? 'img/' + v + '/' + src.slice(4) + '.webp' : src; }
+function vimg(src, v) { return lzeZmensit(src) ? '/img/' + v + '/' + src.slice(4) + '.webp' : abs(src); }
+/* absolutní cesta – stránka běží i na /en/ */
+function abs(src) { return /^(https?:)?\/|^data:/.test(src || '') ? src : '/' + src; }
 function cardImg(src, alt) {
-  if (!lzeZmensit(src)) return `<img src="${src}" alt="${alt}" loading="lazy" decoding="async"/>`;
-  return `<img src="${vimg(src,'s')}" srcset="${vimg(src,'s')} 400w, ${vimg(src,'m')} 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="${src}" ${IMG_FALLBACK} alt="${alt}" width="400" height="400" decoding="async" loading="lazy"/>`;
+  if (!lzeZmensit(src)) return `<img src="${abs(src)}" alt="${alt}" loading="lazy" decoding="async"/>`;
+  return `<img src="${vimg(src,'s')}" srcset="${vimg(src,'s')} 400w, ${vimg(src,'m')} 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="${abs(src)}" ${IMG_FALLBACK} alt="${alt}" width="400" height="400" decoding="async" loading="lazy"/>`;
 }
 
 /* ── RECENZE ── */
@@ -2067,9 +2078,30 @@ function sendReview(e) {
     });
 }
 
+/* ── Jazyk stránky (anglickou verzi /en/ generuje build.mjs z této stránky) ── */
+const LANG = document.documentElement.lang === 'en' ? 'en' : 'cs';
+const EN = LANG === 'en';
+const CUR = EN ? 'CZK' : 'Kč';
+const PATH_CARD = EN ? '/en/card/' : '/karta/';
+function cislo(n) { return Number(n || 0).toLocaleString(EN ? 'en-US' : 'cs-CZ').replace(/\s/g, '\u00A0'); }
+/* produkt v jazyce stránky – slug zůstává z českého názvu (adresy a košík) */
+function lokalizuj(p) {
+  const slug = p.slug || slugify(p.title);
+  if (!EN) return { ...p, slug };
+  const t = p.titleEn || String(p.title).replace(/\((\d+) ks\)/, '($1 pcs)').replace(/\((\d+) karet\)/, '($1 cards)');
+  const f = (p.featuresEn && p.featuresEn.length) ? p.featuresEn : (p.features || []).map(x => FEAT_EN[x] || x);
+  return { ...p, slug, title: t, desc: p.descEn || p.desc, features: f };
+}
+/* běžné vlastnosti, které se přeloží samy, když produkt nemá vyplněnou angličtinu */
+const FEAT_EN = { 'Near Mint (NM) stav': 'Near Mint (NM) condition', 'Lightly Played (LP) stav': 'Lightly Played (LP) condition',
+  'Moderately Played (MP) stav': 'Moderately Played (MP) condition', 'Originální neporušené karty': 'Genuine undamaged cards',
+  'Originální neporušená karta': 'Genuine undamaged card', 'Originální karty': 'Genuine cards', 'Originální karta': 'Genuine card',
+  'Bez duplicit': 'No duplicates', 'Singl karta': 'Single card', 'Může obsahovat duplicity': 'May contain duplicates' };
+
 /* Česká typografie pro texty vykreslované JavaScriptem (statický text upravuje build.mjs) */
-function kc(n) { return Number(n || 0).toLocaleString('cs-CZ').replace(/\s/g, '\u00A0') + '\u00A0Kč'; }
+function kc(n) { return cislo(n) + '\u00A0' + CUR; }
 function typo(t) {
+  if (EN) return String(t ?? '');
   return String(t ?? '')
     .replace(/(?<![\p{L}\p{N}&#;])([ksvzouaiKSVZOUAI]) +(?=\S)/gu, '$1\u00A0')
     .replace(/(\d) +(?=(?:Kč|ks|kg|dnů|dny|dní|let|%|×)(?!\p{L}))/gu, '$1\u00A0')
@@ -2096,8 +2128,8 @@ function buildBulkCard(p) {
   const stockStr = so ? 'Vyprodáno' : p.stock + ' ks';
   const ft = isFeatured(p);
   const nw = isNew(p);
-  const d = JSON.stringify({imgs:p.imgs, title:p.title, price:String(p.price), stock:stockStr, series:p.seriesLabel, era:p.era || '', type:p.type, desc:p.desc, features:p.features, soldout:so, featured:ft, isnew:nw, slug:slugify(p.title), stockNum:(Number(p.stock)||0)});
-  return `<div class="product-card${so ? ' soldout' : ''}${ft ? ' featured' : ''}" data-price="${p.price}" data-series="${p.series}" data-era="${p.era || ''}" data-title="${norm(p.title)}" data-slug="${slugify(p.title)}" data-stock="${p.stock || 0}" data-added="${addedTs(p)}" onclick='openModal(${d.replace(/'/g,"&#39;")})'>
+  const d = JSON.stringify({imgs:p.imgs, title:p.title, price:String(p.price), stock:stockStr, series:p.seriesLabel, era:p.era || '', type:p.type, desc:p.desc, features:p.features, soldout:so, featured:ft, isnew:nw, slug:p.slug, stockNum:(Number(p.stock)||0)});
+  return `<div class="product-card${so ? ' soldout' : ''}${ft ? ' featured' : ''}" data-price="${p.price}" data-series="${p.series}" data-era="${p.era || ''}" data-title="${norm(p.title)}" data-slug="${p.slug}" data-stock="${p.stock || 0}" data-added="${addedTs(p)}" onclick='openModal(${d.replace(/'/g,"&#39;")})'>
     <div class="product-img-wrap">
       ${cardImg(p.imgs[0], p.title)}
       ${so ? SOLDOUT_OVERLAY : ''}
@@ -2106,8 +2138,8 @@ function buildBulkCard(p) {
       <span class="product-type-badge">${p.seriesLabel}</span>
     </div>
     <div class="product-info">
-      <h3><a class="card-link" href="/karta/${slugify(p.title)}/" onclick="cardLink(event)">${p.title}</a></h3>
-      <div class="product-price">${kc(p.price).replace(/\u00A0Kč$/, '')}&nbsp;<small>Kč</small></div>
+      <h3><a class="card-link" href="${PATH_CARD}${p.slug}/" onclick="cardLink(event)">${p.title}</a></h3>
+      <div class="product-price">${cislo(p.price)}&nbsp;<small>${CUR}</small></div>
       <div class="click-hint">${HINT_SVG} Zobrazit detail</div>
     </div>
   </div>`;
@@ -2117,8 +2149,8 @@ function buildDeckCard(p) {
   const so = isSoldOut(p);
   const ft = isFeatured(p);
   const nw = isNew(p);
-  const d = JSON.stringify({imgs:p.imgs, title:p.title, price:String(p.price), stock:so ? 'Vyprodáno' : p.stock+' ks', series:p.seriesLabel, era:p.era || '', type:p.type, desc:p.desc, features:p.features, soldout:so, featured:ft, isnew:nw, slug:slugify(p.title), stockNum:(Number(p.stock)||0)});
-  return `<div class="deck-card${so ? ' soldout' : ''}${ft ? ' featured' : ''}" data-price="${p.price}" data-series="${p.series}" data-era="${p.era || ''}" data-title="${norm(p.title)}" data-slug="${slugify(p.title)}" data-stock="${p.stock || 0}" data-added="${addedTs(p)}" onclick='openModal(${d.replace(/'/g,"&#39;")})'>
+  const d = JSON.stringify({imgs:p.imgs, title:p.title, price:String(p.price), stock:so ? 'Vyprodáno' : p.stock+' ks', series:p.seriesLabel, era:p.era || '', type:p.type, desc:p.desc, features:p.features, soldout:so, featured:ft, isnew:nw, slug:p.slug, stockNum:(Number(p.stock)||0)});
+  return `<div class="deck-card${so ? ' soldout' : ''}${ft ? ' featured' : ''}" data-price="${p.price}" data-series="${p.series}" data-era="${p.era || ''}" data-title="${norm(p.title)}" data-slug="${p.slug}" data-stock="${p.stock || 0}" data-added="${addedTs(p)}" onclick='openModal(${d.replace(/'/g,"&#39;")})'>
     <div class="deck-img-wrap">
       ${cardImg(p.imgs[0], p.title)}
       ${so ? SOLDOUT_OVERLAY : ''}
@@ -2127,8 +2159,8 @@ function buildDeckCard(p) {
       <span class="deck-type-badge">${p.seriesLabel || 'Deck'}</span>
     </div>
     <div class="deck-info">
-      <h3><a class="card-link" href="/karta/${slugify(p.title)}/" onclick="cardLink(event)">${p.title}</a></h3>
-      <div class="deck-price">${kc(p.price).replace(/\u00A0Kč$/, '')}&nbsp;<small>Kč</small></div>
+      <h3><a class="card-link" href="${PATH_CARD}${p.slug}/" onclick="cardLink(event)">${p.title}</a></h3>
+      <div class="deck-price">${cislo(p.price)}&nbsp;<small>${CUR}</small></div>
       <div class="deck-hint">${HINT_SVG} Zobrazit detail</div>
     </div>
   </div>`;
@@ -2138,10 +2170,10 @@ function buildSingleCard(p) {
   const so = isSoldOut(p);
   const ft = isFeatured(p);
   const nw = isNew(p);
-  const d = JSON.stringify({imgs:p.imgs, title:p.title, price:String(p.price), stock:so ? 'Vyprodáno' : p.stock+' ks', series:p.seriesLabel, era:p.era || '', type:p.type, desc:p.desc, features:p.features, soldout:so, featured:ft, isnew:nw, slug:slugify(p.title), stockNum:(Number(p.stock)||0)});
-  return `<div class="single-card${so ? ' soldout' : ''}${ft ? ' featured' : ''}" data-price="${p.price}" data-series="${p.series}" data-era="${p.era || ''}" data-title="${norm(p.title)}" data-slug="${slugify(p.title)}" data-stock="${p.stock || 0}" data-added="${addedTs(p)}" onclick='openModal(${d.replace(/'/g,"&#39;")})'>
+  const d = JSON.stringify({imgs:p.imgs, title:p.title, price:String(p.price), stock:so ? 'Vyprodáno' : p.stock+' ks', series:p.seriesLabel, era:p.era || '', type:p.type, desc:p.desc, features:p.features, soldout:so, featured:ft, isnew:nw, slug:p.slug, stockNum:(Number(p.stock)||0)});
+  return `<div class="single-card${so ? ' soldout' : ''}${ft ? ' featured' : ''}" data-price="${p.price}" data-series="${p.series}" data-era="${p.era || ''}" data-title="${norm(p.title)}" data-slug="${p.slug}" data-stock="${p.stock || 0}" data-added="${addedTs(p)}" onclick='openModal(${d.replace(/'/g,"&#39;")})'>
     <div class="single-img-wrap">${cardImg(p.imgs[0], p.title)}${ft ? FEATURED_BADGE : ''}${nw ? NEW_BADGE : ''}${so ? SOLDOUT_OVERLAY : ''}<span class="stock-badge${so ? ' soldout-badge' : ''}">${so ? 'Vyprodáno' : p.stock + ' ks'}</span></div>
-    <div class="single-info"><h3><a class="card-link" href="/karta/${slugify(p.title)}/" onclick="cardLink(event)">${p.title}</a></h3><div class="single-price">${kc(p.price)}</div></div>
+    <div class="single-info"><h3><a class="card-link" href="${PATH_CARD}${p.slug}/" onclick="cardLink(event)">${p.title}</a></h3><div class="single-price">${kc(p.price)}</div></div>
   </div>`;
 }
 
@@ -2177,8 +2209,10 @@ function clearSkeletons() {
 async function loadProducts() {
   showSkeletons();
   try {
-    const res = await fetch('./products.json?v=' + Date.now());
-    const data = await res.json();
+    const res = await fetch('/products.json?v=' + Date.now());
+    const raw = await res.json();
+    const data = {};
+    for (const k of Object.keys(raw)) data[k] = Array.isArray(raw[k]) ? raw[k].map(lokalizuj) : raw[k];
     _allProducts = data;
 
     clearSkeletons();
@@ -2366,7 +2400,7 @@ function vyberPobocku() {
       document.getElementById('ord-pobocka').classList.remove('err');
       const e = document.getElementById('ord-err');
       if (e) e.classList.remove('show');
-    }, { language: 'cs', country: 'cz' });
+    }, { language: EN ? 'en' : 'cs', country: 'cz' });
   });
 }
 
@@ -2503,7 +2537,8 @@ function submitOrder() {
     'zbozi-celkem': cartTotal() + ' Kč',
     'doprava-cena': shipCost() + ' Kč',
     'celkem': grandTotal() + ' Kč',
-    'poznamka': pozn
+    'poznamka': pozn,
+    'jazyk': LANG
   };
 
   const btn = document.getElementById('ord-submit');
@@ -2522,7 +2557,8 @@ function submitOrder() {
     casSetkani: _ship === 'osobni' ? cas : '',
     zboziCelkem: cartTotal() + ' Kč',
     celkem: grandTotal() + ' Kč',
-    poznamka: pozn
+    poznamka: pozn,
+    jazyk: LANG
   };
   const mailPromise = fetch('/.netlify/functions/objednavka', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(mailPayload)
