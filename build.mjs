@@ -87,8 +87,9 @@ a{color:inherit}
 .wrap{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
 .wrap{position:relative}
 .top{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:28px}
-.lang{position:absolute;top:40px;right:20px;color:var(--grey);text-decoration:none;font-size:.75rem;font-weight:800;letter-spacing:.5px;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 11px}
-.lang:hover{color:var(--yellow);border-color:rgba(245,197,24,.5)}
+.lang{position:absolute;top:36px;right:20px;display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:.8rem;font-weight:800;background:rgba(245,197,24,.14);border:1.5px solid var(--yellow);border-radius:999px;padding:6px 14px 6px 10px;box-shadow:0 0 14px rgba(245,197,24,.25)}
+.lang:hover{background:rgba(245,197,24,.26)}
+.lang svg{border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .top img{height:34px}
 .top span{font-weight:800;letter-spacing:1.4px;text-transform:uppercase;font-size:.9rem}
 .top span i{color:var(--yellow);font-style:normal}
@@ -156,6 +157,8 @@ const GTAG = `<!-- Google tag (gtag.js) -->
   gtag('config', 'AW-18418072866');
 </script>`;
 
+const FLAG_UK = '<svg class="flag" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true"><clipPath id="uk-c2"><rect width="60" height="42" rx="4"/></clipPath><g clip-path="url(#uk-c2)"><rect width="60" height="42" fill="#012169"/><path d="M0 0l60 42M60 0L0 42" stroke="#fff" stroke-width="8"/><path d="M0 0l60 42M60 0L0 42" stroke="#C8102E" stroke-width="3"/><path d="M30 0v42M0 21h60" stroke="#fff" stroke-width="12"/><path d="M30 0v42M0 21h60" stroke="#C8102E" stroke-width="7"/></g></svg>';
+const FLAG_CZ = '<svg class="flag" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true"><clipPath id="cz-c2"><rect width="60" height="42" rx="4"/></clipPath><g clip-path="url(#cz-c2)"><rect width="60" height="21" fill="#fff"/><rect y="21" width="60" height="21" fill="#D7141A"/><path d="M0 0l30 21L0 42z" fill="#11457E"/></g></svg>';
 /* alt = adresa stejné stránky v druhém jazyce (přepínač CZ/EN + hreflang) */
 const hreflang = (cs, en) => `<link rel="alternate" hreflang="cs" href="${cs}"/>
 <link rel="alternate" hreflang="en" href="${en}"/>
@@ -194,7 +197,7 @@ ${extraLd || ''}
   <img src="${SITE}/img/logo_nav.png" alt="Volt Impact Cards" width="24" height="34"/>
   <span>Volt Impact <i>Cards</i></span>
 </a>
-${alt ? `<a class="lang" href="${alt}" hreflang="${lang === 'en' ? 'cs' : 'en'}">${lang === 'en' ? 'CZ' : 'EN'}</a>` : ''}`;
+${alt ? `<a class="lang" href="${alt}" hreflang="${lang === 'en' ? 'cs' : 'en'}">${lang === 'en' ? FLAG_CZ + 'Čeština' : FLAG_UK + 'English'}</a>` : ''}`;
 
 const CONSENT_BANNER = `<!-- Lišta souhlasu s cookies -->
 <style>

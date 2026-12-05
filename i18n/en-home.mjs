@@ -35,7 +35,7 @@ export default [
   ['Ano, jako spotřebitel můžete od nákupu odstoupit do 14 dnů bez udání důvodu.', 'Yes, as a consumer you can withdraw from the purchase within 14 days without giving a reason.'],
 
   // ── přepínač jazyka ──
-  ['<a class="lang-switch" href="/en/" hreflang="en" lang="en" title="English version">EN</a>', '<a class="lang-switch" href="/" hreflang="cs" lang="cs" title="Česká verze">CZ</a>'],
+  ['<a class="lang-switch" href="/en/" hreflang="en" lang="en" title="Switch to English"><svg class="flag" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true"><clipPath id="uk-c"><rect width="60" height="42" rx="4"/></clipPath><g clip-path="url(#uk-c)"><rect width="60" height="42" fill="#012169"/><path d="M0 0l60 42M60 0L0 42" stroke="#fff" stroke-width="8"/><path d="M0 0l60 42M60 0L0 42" stroke="#C8102E" stroke-width="3"/><path d="M30 0v42M0 21h60" stroke="#fff" stroke-width="12"/><path d="M30 0v42M0 21h60" stroke="#C8102E" stroke-width="7"/></g></svg><span class="ls-long">English</span><span class="ls-short">EN</span></a>', '<a class="lang-switch" href="/" hreflang="cs" lang="cs" title="Přepnout do češtiny"><svg class="flag" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true"><clipPath id="cz-c"><rect width="60" height="42" rx="4"/></clipPath><g clip-path="url(#cz-c)"><rect width="60" height="21" fill="#fff"/><rect y="21" width="60" height="21" fill="#D7141A"/><path d="M0 0l30 21L0 42z" fill="#11457E"/></g></svg><span class="ls-long">Čeština</span><span class="ls-short">CZ</span></a>'],
 
   // ── lightbox a detail produktu ──
   ['Kliknutím nebo klávesou Esc zavřít', 'Click or press Esc to close'],

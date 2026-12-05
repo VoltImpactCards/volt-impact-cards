@@ -134,9 +134,14 @@
     nav ul { list-style: none; display: flex; gap: 8px; margin-left: auto; }
     nav ul a { color: var(--grey); text-decoration: none; font-size: 0.85rem; font-weight: 500; padding: 6px 14px; border-radius: 20px; transition: color .2s, background .2s; }
     nav ul a:hover { color: var(--white); background: var(--surface2); }
-    .lang-switch { margin-left: 12px; color: var(--grey); text-decoration: none; font-size: 0.78rem; font-weight: 800;
-      letter-spacing: .5px; border: 1px solid var(--border2); border-radius: 999px; padding: 6px 11px; transition: color .2s, border-color .2s; }
-    .lang-switch:hover { color: var(--yellow); border-color: rgba(245,197,24,0.5); }
+    /* přepínač jazyka – výrazný, ať jde hned vidět */
+    .lang-switch { margin-left: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+      color: var(--white); text-decoration: none; font-size: 0.82rem; font-weight: 800; letter-spacing: .3px;
+      background: rgba(245,197,24,0.14); border: 1.5px solid var(--yellow); border-radius: 999px; padding: 7px 14px 7px 10px;
+      box-shadow: 0 0 14px rgba(245,197,24,0.25); transition: background .2s, transform .2s, box-shadow .2s; }
+    .lang-switch:hover { background: rgba(245,197,24,0.26); transform: translateY(-1px); box-shadow: 0 0 20px rgba(245,197,24,0.4); }
+    .lang-switch .flag { border-radius: 3px; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(255,255,255,0.25); }
+    .lang-switch .ls-short { display: none; }
     .nav-cart {
       position: relative; display: flex; align-items: center; gap: 8px;
       background: var(--surface2); border: 1px solid var(--border2); border-radius: 999px;
@@ -834,7 +839,9 @@
     }
     @media (max-width: 480px) {
       nav ul { display: none; }
-      .lang-switch { margin-left: auto; padding: 6px 10px; }
+      .lang-switch { margin-left: auto; padding: 6px 11px 6px 8px; font-size: 0.78rem; gap: 6px; }
+      .lang-switch .ls-long { display: none; }
+      .lang-switch .ls-short { display: inline; }
       .nav-cart { margin-left: 8px; padding: 7px 12px; font-size: 0.78rem; }
       .nav-cart-sum { display: none; }
       .stats-bar { margin: 32px 0 0; border-radius: 0; border-left: none; border-right: none; }
@@ -903,7 +910,7 @@
     <li><a href="#singles">Singl</a></li>
     <li><a href="#kontakt">Kontakt</a></li>
   </ul>
-  <a class="lang-switch" href="/en/" hreflang="en" lang="en" title="English version">EN</a>
+  <a class="lang-switch" href="/en/" hreflang="en" lang="en" title="Switch to English"><svg class="flag" width="20" height="14" viewBox="0 0 60 42" aria-hidden="true"><clipPath id="uk-c"><rect width="60" height="42" rx="4"/></clipPath><g clip-path="url(#uk-c)"><rect width="60" height="42" fill="#012169"/><path d="M0 0l60 42M60 0L0 42" stroke="#fff" stroke-width="8"/><path d="M0 0l60 42M60 0L0 42" stroke="#C8102E" stroke-width="3"/><path d="M30 0v42M0 21h60" stroke="#fff" stroke-width="12"/><path d="M30 0v42M0 21h60" stroke="#C8102E" stroke-width="7"/></g></svg><span class="ls-long">English</span><span class="ls-short">EN</span></a>
   <button class="nav-cart" id="nav-cart" type="button" onclick="openCart()" aria-label="Zobrazit košík">
     <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
     Košík<span class="nav-cart-sum" id="nav-cart-sum"></span>
