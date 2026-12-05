@@ -853,6 +853,32 @@
         "40 evolution lines",
         "85 cards"
       ]
+    },
+    {
+      "imgs": [
+        "img/pks-nahodny-mix-100-karet-mxaig1xu-1.jpg"
+      ],
+      "title": "Náhodný Mix (100 karet)",
+      "price": 200,
+      "stock": 1,
+      "series": "mix",
+      "era": "mix",
+      "seriesLabel": "Mix",
+      "type": "Bulk",
+      "desc": "Náhodný Mix (100 karet)",
+      "features": [
+        "Near Mint (NM) stav",
+        "Originální neporušené karty",
+        "Max. 3× stejná karta",
+        "Bez energií",
+        "100 karet"
+      ],
+      "featured": false,
+      "addedAt": "2026-12-05",
+      "source": "pokesklad",
+      "pokeskladId": "6330b9d5-a7f9-4c5c-8369-67712755fe22",
+      "zdrojSklad": "spolecny",
+      "zdrojSkladNazev": "Společný"
     }
   ],
   "singles": [
