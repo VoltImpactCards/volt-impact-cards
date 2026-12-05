@@ -869,16 +869,17 @@
       "features": [
         "Near Mint (NM) stav",
         "Originální neporušené karty",
-        "Max. 3× stejná karta",
-        "Bez energií",
-        "100 karet"
+        "Max. 3 duplicities",
+        "without energies",
+        "100 cards"
       ],
       "featured": false,
       "addedAt": "2026-12-05",
       "source": "pokesklad",
       "pokeskladId": "6330b9d5-a7f9-4c5c-8369-67712755fe22",
       "zdrojSklad": "spolecny",
-      "zdrojSkladNazev": "Společný"
+      "zdrojSkladNazev": "Společný",
+      "titleEn": "Random Mix (100 pcs)"
     }
   ],
   "singles": [
