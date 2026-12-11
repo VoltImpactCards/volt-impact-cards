@@ -27,7 +27,7 @@ const MAX_IMGS = 8;
 const MAX_IMG_BYTES = 2.5 * 1024 * 1024; // jedna fotka po dekódování
 
 // Sklady v PokéSkladu → komu patří výnos z prodeje produktu
-const SKLADY = { david: "Davida", dada: "Dády", spolecny: "Společný" };
+export const SKLADY = { david: "Davida", dada: "Dády", spolecny: "Společný" };
 
 // Edice (TCGdex id nebo název) → klíč série na webu + popisek + éra
 const SERIE = [
@@ -70,7 +70,7 @@ function findSerie(set) {
 }
 
 // Odvodí series / seriesLabel / era z edic, ze kterých jsou karty v produktu
-function deriveSeries(sets = [], groupDefault) {
+export function deriveSeries(sets = [], groupDefault) {
   const uniq = [];
   for (const s of sets) {
     const key = String(s?.id || s?.name || "").toLowerCase();
@@ -147,7 +147,7 @@ async function gh(path, init = {}) {
   return data;
 }
 
-function decodeImage(img, i) {
+export function decodeImage(img, i) {
   let b64 = String(img?.dataBase64 || img?.data || "");
   let mime = String(img?.mime || "");
   const m = b64.match(/^data:([^;]+);base64,(.*)$/s);
@@ -162,7 +162,7 @@ function decodeImage(img, i) {
   return { b64: buf.toString("base64"), ext: isJpg ? "jpg" : isPng ? "png" : "webp" };
 }
 
-function cleanText(v, max) {
+export function cleanText(v, max) {
   return String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 }
 

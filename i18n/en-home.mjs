@@ -230,6 +230,7 @@ export default [
   ["'\\nPoznámka: '", "'\\nNote: '"],
   ["predmet: 'Objednávka ' + cislo", "predmet: 'Order ' + cislo"],
 
+  ["'Tento balík se mezitím prodal: ' + prodane.map(i => i.title).join(', ') + '. Odebrali jsme ho z košíku.'", "'This bundle has just been sold: ' + prodane.map(i => i.title).join(', ') + '. We have removed it from your cart.'"],
   // ── poděkování a platba ──
   ['<h3>Objednávka odeslána</h3>', '<h3>Order sent</h3>'],
   ['<div class="cart-note" id="mail-status">Zboží odešleme po připsání platby.</div>', '<div class="cart-note" id="mail-status">We will ship once the payment arrives.</div>'],

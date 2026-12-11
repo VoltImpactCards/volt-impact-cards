@@ -352,6 +352,20 @@ const SKUPINA_INFO = 'U každé karty uvádíme stav – Near Mint (NM), Lightly
 let SERIE_PAGES = new Set();
 let ERA_PAGES = new Set();
 
+/* Balík z PokéSkladu (receptId): stránka si po načtení ověří dostupnost ve skladu.
+   Když už se prodal, ukáže „Prodáno" a schová tlačítko do košíku. Statická stránka zůstává (adresa se nemění). */
+const kontrolaBaliku = (receptId, prodano) => receptId ? `<script>
+(function(){var id=${JSON.stringify(String(receptId))};
+fetch('/.netlify/functions/dostupnost',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d||d[id]===true)return;
+  var b=document.querySelector('.badges .badge:last-child'); if(b){b.textContent=${JSON.stringify(prodano)};b.className='badge r';}
+  var a=document.querySelector('.cta a.p'); if(a)a.parentNode.removeChild(a);
+}).catch(function(){});})();
+</script>
+` : '';
+/* produkt stažený z nabídky (aktivni:false) – stránka zůstává, ale ve výpisech se nezobrazuje */
+const vNabidce = p => p.aktivni !== false;
+
 function productPage(p, similar) {
   const url = `${SITE}/${OUT}/${p.slug}/`;
   const img = `${SITE}/${p.imgs[0]}`;
@@ -421,7 +435,7 @@ function productPage(p, similar) {
       ${p.seriesLabel ? (seriesUrl ? `<a class="badge y" href="${seriesUrl}" style="text-decoration:none">${esc(p.seriesLabel)}</a>` : `<span class="badge y">${esc(p.seriesLabel)}</span>`) : ''}
       ${era ? `<span class="badge">${esc(era)}</span>` : ''}
       <span class="badge">${kind}</span>
-      <span class="badge ${so ? 'r' : ''}">${so ? 'Vyprodáno' : 'Skladem: ' + p.stock + ' ks'}</span>
+      <span class="badge ${so ? 'r' : ''}">${so ? (p.receptId ? 'Prodáno' : 'Vyprodáno') : 'Skladem: ' + p.stock + ' ks'}</span>
     </div>
     <div class="price">${p.price} Kč</div>
     ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ''}
@@ -438,7 +452,7 @@ ${similar.length ? `<div class="more">
     <div class="im">${kartaImg(s.imgs[0], s.title, SITE + '/')}</div>
     <div class="t">${esc(s.title)}</div><div class="pr">${s.price} Kč</div></a>`).join('')}</div>
 </div>` : ''}
-` + foot;
+${kontrolaBaliku(p.receptId, 'Prodáno')}` + foot;
 }
 
 function catalogPage(all) {
@@ -540,7 +554,7 @@ for (const [group, items] of Object.entries(raw)) {
     let s = slug, n = 2;
     while (seen.has(s)) s = `${slug}-${n++}`;
     seen.add(s);
-    all.push({ ...p, slug: s, group });
+    all.push({ ...p, slug: s, group, ...(p.aktivni === false ? { soldout: true } : {}) });
   }
 }
 
@@ -549,12 +563,12 @@ await mkdir(OUT, { recursive: true });
 
 {
   const pocty = {};
-  for (const p of all) if (p.series && SERIE_POPIS[p.series]) pocty[p.series] = (pocty[p.series] || 0) + 1;
+  for (const p of all.filter(vNabidce)) if (p.series && SERIE_POPIS[p.series]) pocty[p.series] = (pocty[p.series] || 0) + 1;
   SERIE_PAGES = new Set(Object.keys(pocty).filter(k => pocty[k] >= 2));
 }
 
 for (const p of all) {
-  const similar = all.filter(x => x.slug !== p.slug && x.series === p.series && x.stock !== 0).slice(0, 4);
+  const similar = all.filter(x => x.slug !== p.slug && x.series === p.series && x.stock !== 0 && vNabidce(x)).slice(0, 4);
   await mkdir(`${OUT}/${p.slug}`, { recursive: true });
   await zapisHtml(`${OUT}/${p.slug}/index.html`, productPage(p, similar));
 }
@@ -619,11 +633,11 @@ function serieIndexPage(serie, ery) {
 ` + foot;
 }
 
-await zapisHtml(`${OUT}/index.html`, catalogPage(all));
+await zapisHtml(`${OUT}/index.html`, catalogPage(all.filter(vNabidce)));
 
 // série
 const serieMap = new Map();
-for (const p of all) {
+for (const p of all.filter(vNabidce)) {
   if (!p.series || !SERIE_POPIS[p.series]) continue;
   if (!serieMap.has(p.series)) serieMap.set(p.series, { key: p.series, label: p.seriesLabel || p.series, items: [] });
   serieMap.get(p.series).items.push(p);
@@ -631,7 +645,7 @@ for (const p of all) {
 const serieList = [...serieMap.values()].filter(s => s.items.length >= 2).sort((a, b) => b.items.length - a.items.length);
 // éry
 const eraMap = new Map();
-for (const p of all) {
+for (const p of all.filter(vNabidce)) {
   if (!p.era || !ERA_POPIS[p.era]) continue;
   if (!eraMap.has(p.era)) eraMap.set(p.era, { key: p.era, label: ERA_LABELS[p.era] || p.era, items: [] });
   eraMap.get(p.era).items.push(p);
@@ -687,7 +701,7 @@ function poradi(items) {
 if (existsSync('index.html')) {
   let idx = await readFile('index.html', 'utf8');
   for (const [skupina, prazdne] of [['bulks', ''], ['decks', '<p style="color:var(--grey);font-size:0.9rem;">Zatím žádné decky – brzy naskladníme!</p>'], ['singles', '']]) {
-    const items = poradi(all.filter(p => p.group === skupina));
+    const items = poradi(all.filter(p => p.group === skupina && vNabidce(p)));
     const html = items.length ? '\n' + items.map((p, i) => prerenderKarta(p, skupina === 'bulks' ? i : 99)).join('\n') + '\n' : prazdne;
     const re = new RegExp(`<!--PRERENDER:${skupina}-->[\\s\\S]*?<!--/PRERENDER:${skupina}-->`);
     if (re.test(idx)) idx = idx.replace(re, `<!--PRERENDER:${skupina}-->${html}<!--/PRERENDER:${skupina}-->`);
@@ -987,7 +1001,7 @@ function productPageEn(p, similar) {
       ${p.seriesLabel ? (seriesUrl ? `<a class="badge y" href="${seriesUrl}" style="text-decoration:none">${esc(p.seriesLabel)}</a>` : `<span class="badge y">${esc(p.seriesLabel)}</span>`) : ''}
       ${era ? `<span class="badge">${esc(era)}</span>` : ''}
       <span class="badge">${kind}</span>
-      <span class="badge ${so ? 'r' : ''}">${so ? 'Sold out' : 'In stock: ' + p.stock + ' pcs'}</span>
+      <span class="badge ${so ? 'r' : ''}">${so ? (p.receptId ? 'Sold' : 'Sold out') : 'In stock: ' + p.stock + ' pcs'}</span>
     </div>
     <div class="price">${czk(p.price)}</div>
     ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ''}
@@ -1004,7 +1018,7 @@ ${similar.length ? `<div class="more">
     <div class="im">${kartaImg(s.imgs[0], s.title, SITE + '/')}</div>
     <div class="t">${esc(s.title)}</div><div class="pr">${czk(s.price)}</div></a>`).join('')}</div>
 </div>` : ''}
-` + footEn;
+${kontrolaBaliku(p.receptId, 'Sold')}` + footEn;
 }
 
 function catalogPageEn(items) {
@@ -1125,11 +1139,11 @@ function serieIndexPageEn(serie, ery) {
 for (const dir of ['en/card', 'en/series', 'en/era']) if (existsSync(dir)) await rm(dir, { recursive: true, force: true });
 await mkdir('en/card', { recursive: true });
 for (const p of allEn) {
-  const similar = allEn.filter(x => x.slug !== p.slug && x.series === p.series && x.stock !== 0).slice(0, 4);
+  const similar = allEn.filter(x => x.slug !== p.slug && x.series === p.series && x.stock !== 0 && vNabidce(x)).slice(0, 4);
   await mkdir(`en/card/${p.slug}`, { recursive: true });
   await zapisEn(`en/card/${p.slug}/index.html`, productPageEn(p, similar));
 }
-await zapisEn('en/card/index.html', catalogPageEn(allEn));
+await zapisEn('en/card/index.html', catalogPageEn(allEn.filter(vNabidce)));
 const enItems = items => items.map(i => allEn.find(x => x.slug === i.slug) || enP(i));
 for (const s of serieList) {
   await mkdir(`en/series/${s.key}`, { recursive: true });
@@ -1326,7 +1340,7 @@ if (existsSync('index.html')) {
   </div>`;
   };
   for (const skupina of ['bulks', 'decks', 'singles']) {
-    const items = poradi(allEn.filter(p => p.group === skupina));
+    const items = poradi(allEn.filter(p => p.group === skupina && vNabidce(p)));
     const html = items.length ? '\n' + items.map((p, i) => prerenderEn(p, skupina === 'bulks' ? i : 99)).join('\n') + '\n'
       : (skupina === 'decks' ? '<p style="color:var(--grey);font-size:0.9rem;">No decks yet – coming soon!</p>' : '');
     en = en.replace(`@@PRERENDER:${skupina}@@`, html);
@@ -1421,7 +1435,7 @@ function feedTyp(p) {
 const absImg = i => `${SITE}/${i}`;
 
 // Zboží.cz – vyprodané nabídky vynecháváme (feed nemá stav „vyprodáno")
-const zboziItems = all.filter(p => !vyprodano(p)).map(p => {
+const zboziItems = all.filter(p => !vyprodano(p) && vNabidce(p)).map(p => {
   const stav = stavKarty(p);
   return `<SHOPITEM>
   <ITEM_ID>${x(p.slug)}</ITEM_ID>
@@ -1445,7 +1459,7 @@ ${p.imgs.slice(1, 10).map(i => `  <IMGURL_ALTERNATIVE>${x(absImg(i))}</IMGURL_AL
 });
 
 // Google Merchant Center – i vyprodané (Google je jen označí jako nedostupné)
-const googleItems = all.map(p => `<item>
+const googleItems = all.filter(vNabidce).map(p => `<item>
   <g:id>${x(p.slug)}</g:id>
   <title>${x(feedNazev(p).slice(0, 150))}</title>
   <description>${x(feedPopis(p).slice(0, 5000))}</description>
