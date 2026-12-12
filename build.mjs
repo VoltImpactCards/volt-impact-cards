@@ -199,6 +199,18 @@ ${extraLd || ''}
 </a>
 ${alt ? `<a class="lang" href="${alt}" hreflang="${lang === 'en' ? 'cs' : 'en'}">${lang === 'en' ? FLAG_CZ + 'Čeština' : FLAG_UK + 'English'}</a>` : ''}`;
 
+/* Seznamy produktů (Další z…, série, éry, katalog): balíky z PokéSkladu, které už se prodaly,
+   se po načtení stránky skryjí – stejně jako v hlavní nabídce. Stažené (aktivni:false) sem build vůbec nedává.
+   Když dostupnost nejde načíst, zůstane vše vidět (rozhodne kontrola při objednávce). */
+const dataRecept = p => p && p.receptId ? ` data-recept="${esc(String(p.receptId))}"` : '';
+const SKRYT_PRODANE = `<script>
+(function(){var el=document.querySelectorAll('[data-recept]');if(!el.length)return;
+fetch('/.netlify/functions/dostupnost',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d)return;
+  for(var i=0;i<el.length;i++){if(d[el[i].getAttribute('data-recept')]!==true)el[i].parentNode.removeChild(el[i]);}
+  var m=document.querySelectorAll('.more');for(var j=0;j<m.length;j++){var g=m[j].querySelector('.mgrid');if(g&&!g.querySelector('.mcard'))m[j].parentNode.removeChild(m[j]);}
+}).catch(function(){});})();
+</script>`;
 const CONSENT_BANNER = `<!-- Lišta souhlasu s cookies -->
 <style>
   .cc-lista {
@@ -272,6 +284,7 @@ const foot = `<footer>
   <p style="margin-top:10px;opacity:.7">Nejsme partnerem ani sponzorem The Pokémon Company.</p>
 </footer>
 </div>
+${SKRYT_PRODANE}
 ${CONSENT_BANNER}
 </body>
 </html>`;
@@ -448,7 +461,7 @@ function productPage(p, similar) {
 </div>
 ${similar.length ? `<div class="more">
   <h2>Další z ${esc(p.seriesLabel || 'nabídky')}</h2>
-  <div class="mgrid">${similar.map(s => `<a class="mcard" href="${SITE}/${OUT}/${s.slug}/">
+  <div class="mgrid">${similar.map(s => `<a class="mcard" href="${SITE}/${OUT}/${s.slug}/"${dataRecept(s)}>
     <div class="im">${kartaImg(s.imgs[0], s.title, SITE + '/')}</div>
     <div class="t">${esc(s.title)}</div><div class="pr">${s.price} Kč</div></a>`).join('')}</div>
 </div>` : ''}
@@ -463,7 +476,7 @@ function catalogPage(all) {
 <div class="crumbs"><a href="${SITE}/">Nabídka</a> › Karty</div>
 <h1 style="margin-bottom:18px">Všechny produkty</h1>
 <div class="catlist">
-${all.map(p => `<a href="${SITE}/${OUT}/${p.slug}/">${esc(p.title)} – ${p.price} Kč${p.stock === 0 ? ' (vyprodáno)' : ''}</a>`).join('\n')}
+${all.map(p => `<a href="${SITE}/${OUT}/${p.slug}/"${dataRecept(p)}>${esc(p.title)} – ${p.price} Kč${p.stock === 0 ? ' (vyprodáno)' : ''}</a>`).join('\n')}
 </div>
 ` + foot;
 }
@@ -574,7 +587,7 @@ for (const p of all) {
 }
 /* ── Stránky sérií a ér ── */
 function produktyGrid(items) {
-  return `<div class="mgrid">${items.map(s => `<a class="mcard" href="${SITE}/${OUT}/${s.slug}/">
+  return `<div class="mgrid">${items.map(s => `<a class="mcard" href="${SITE}/${OUT}/${s.slug}/"${dataRecept(s)}>
     <div class="im">${kartaImg(s.imgs[0], s.title, SITE + '/', ' loading="lazy"' + ((s.stock === 0 || s.soldout === true) ? ' style="filter:grayscale(1);opacity:.75"' : ''))}</div>
     <div class="t">${esc(s.title)}</div><div class="pr">${s.price} Kč${(s.stock === 0 || s.soldout === true) ? ' · vyprodáno' : ''}</div></a>`).join('')}</div>`;
 }
@@ -936,6 +949,7 @@ const footEn = `<footer>
   <p style="margin-top:10px;opacity:.7">We are not affiliated with or sponsored by The Pokémon Company.</p>
 </footer>
 </div>
+${SKRYT_PRODANE}
 ${CONSENT_BANNER_EN}
 </body>
 </html>`;
@@ -1014,7 +1028,7 @@ function productPageEn(p, similar) {
 </div>
 ${similar.length ? `<div class="more">
   <h2>More from ${esc(p.seriesLabel || 'the shop')}</h2>
-  <div class="mgrid">${similar.map(s => `<a class="mcard" href="${SITE}/en/card/${s.slug}/">
+  <div class="mgrid">${similar.map(s => `<a class="mcard" href="${SITE}/en/card/${s.slug}/"${dataRecept(s)}>
     <div class="im">${kartaImg(s.imgs[0], s.title, SITE + '/')}</div>
     <div class="t">${esc(s.title)}</div><div class="pr">${czk(s.price)}</div></a>`).join('')}</div>
 </div>` : ''}
@@ -1027,7 +1041,7 @@ function catalogPageEn(items) {
 <div class="crumbs"><a href="${SITE}/en/">Shop</a> › Cards</div>
 <h1 style="margin-bottom:18px">All products</h1>
 <div class="catlist">
-${items.map(p => `<a href="${SITE}/en/card/${p.slug}/">${esc(p.title)} – ${czk(p.price)}${p.stock === 0 ? ' (sold out)' : ''}</a>`).join('\n')}
+${items.map(p => `<a href="${SITE}/en/card/${p.slug}/"${dataRecept(p)}>${esc(p.title)} – ${czk(p.price)}${p.stock === 0 ? ' (sold out)' : ''}</a>`).join('\n')}
 </div>
 ` + footEn;
 }
@@ -1079,7 +1093,7 @@ const ERA_VICE_EN = {
 const SKUPINA_INFO_EN = 'For every card we list its condition – Near Mint (NM), Lightly Played (LP) or Moderately Played (MP) – and we sell only genuine cards. We ship with Packeta (Zásilkovna) across the Czech Republic (pick-up point 79 CZK, home delivery 109 CZK); in Brno you can pick up your order at the main railway station for free.';
 
 function produktyGridEn(items) {
-  return `<div class="mgrid">${items.map(s => `<a class="mcard" href="${SITE}/en/card/${s.slug}/">
+  return `<div class="mgrid">${items.map(s => `<a class="mcard" href="${SITE}/en/card/${s.slug}/"${dataRecept(s)}>
     <div class="im">${kartaImg(s.imgs[0], s.title, SITE + '/', ' loading="lazy"' + (vyprod(s) ? ' style="filter:grayscale(1);opacity:.75"' : ''))}</div>
     <div class="t">${esc(s.title)}</div><div class="pr">${czk(s.price)}${vyprod(s) ? ' · sold out' : ''}</div></a>`).join('')}</div>`;
 }

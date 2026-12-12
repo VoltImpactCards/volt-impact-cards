@@ -19,7 +19,7 @@
   gtag('config', 'AW-18418072866');
 </script>
 <title>All cards and bulk lots | Volt Impact Cards</title>
-<meta name="description" content="Complete list of 41 products – Pokémon TCG bulk sets, single cards and decks in stock. Shipping across the Czech Republic."/>
+<meta name="description" content="Complete list of 42 products – Pokémon TCG bulk sets, single cards and decks in stock. Shipping across the Czech Republic."/>
 <link rel="canonical" href="https://voltimpactcards.com/en/card/"/>
 <link rel="alternate" hreflang="cs" href="https://voltimpactcards.com/karta/"/>
 <link rel="alternate" hreflang="en" href="https://voltimpactcards.com/en/card/"/>
@@ -30,13 +30,13 @@
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Volt Impact Cards"/>
 <meta property="og:title" content="All cards and bulk lots | Volt Impact Cards"/>
-<meta property="og:description" content="Complete list of 41 products – Pokémon TCG bulk sets, single cards and decks in stock. Shipping across the Czech Republic."/>
+<meta property="og:description" content="Complete list of 42 products – Pokémon TCG bulk sets, single cards and decks in stock. Shipping across the Czech Republic."/>
 <meta property="og:url" content="https://voltimpactcards.com/en/card/"/>
 <meta property="og:image" content="https://voltimpactcards.com/img/logo.png"/>
 <meta property="og:locale" content="en_US"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="All cards and bulk lots | Volt Impact Cards"/>
-<meta name="twitter:description" content="Complete list of 41 products – Pokémon TCG bulk sets, single cards and decks in stock. Shipping across the Czech Republic."/>
+<meta name="twitter:description" content="Complete list of 42 products – Pokémon TCG bulk sets, single cards and decks in stock. Shipping across the Czech Republic."/>
 <meta name="twitter:image" content="https://voltimpactcards.com/img/logo.png"/>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
@@ -138,7 +138,8 @@ footer{border-top:1px solid var(--border);margin-top:60px;padding-top:20px;color
 <a href="https://voltimpactcards.com/en/card/black-white-pack-100-ks/">Black &amp; White Pack (100 pcs) – 300 CZK</a>
 <a href="https://voltimpactcards.com/en/card/mega-evolutions-bulk-84-ks/">Mega Evolutions Bulk (84 pcs) – 250 CZK</a>
 <a href="https://voltimpactcards.com/en/card/korejsky-bulk-500-ks/">Korean Bulk (500 pcs) – 1,000 CZK</a>
-<a href="https://voltimpactcards.com/en/card/nahodny-mix-100-karet/">Random Mix (100 pcs) – 200 CZK</a>
+<a href="https://voltimpactcards.com/en/card/gastly-haunter-gengar-9-karet/" data-recept="5698e5f0-96a2-425b-b66a-7dcc75465e07">Gastly → Haunter → Gengar (9 cards) – 100 CZK</a>
+<a href="https://voltimpactcards.com/en/card/evolucni-pokemon-bulk-123-karet/" data-recept="364a5342-4e3f-4bbf-8737-4d3807247921">Evoluční Pokémon Bulk (123 cards) – 350 CZK</a>
 <a href="https://voltimpactcards.com/en/card/pikachu-052-196/">Pikachu 052/196 – 40 CZK</a>
 <a href="https://voltimpactcards.com/en/card/pikachu-027-078/">Pikachu 027/078 – 30 CZK</a>
 <a href="https://voltimpactcards.com/en/card/morpeko-078-202/">Morpeko 078/202 – 15 CZK</a>
@@ -163,6 +164,14 @@ footer{border-top:1px solid var(--border);margin-top:60px;padding-top:20px;color
   <p style="margin-top:10px;opacity:.7">We are not affiliated with or sponsored by The Pokémon Company.</p>
 </footer>
 </div>
+<script>
+(function(){var el=document.querySelectorAll('[data-recept]');if(!el.length)return;
+fetch('/.netlify/functions/dostupnost',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d)return;
+  for(var i=0;i<el.length;i++){if(d[el[i].getAttribute('data-recept')]!==true)el[i].parentNode.removeChild(el[i]);}
+  var m=document.querySelectorAll('.more');for(var j=0;j<m.length;j++){var g=m[j].querySelector('.mgrid');if(g&&!g.querySelector('.mcard'))m[j].parentNode.removeChild(m[j]);}
+}).catch(function(){});})();
+</script>
 <!-- Lišta souhlasu s cookies -->
 <style>
   .cc-lista {

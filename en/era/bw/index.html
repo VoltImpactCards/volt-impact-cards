@@ -133,6 +133,14 @@ footer{border-top:1px solid var(--border);margin-top:60px;padding-top:20px;color
   <p style="margin-top:10px;opacity:.7">We are not affiliated with or sponsored by The Pokémon Company.</p>
 </footer>
 </div>
+<script>
+(function(){var el=document.querySelectorAll('[data-recept]');if(!el.length)return;
+fetch('/.netlify/functions/dostupnost',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d)return;
+  for(var i=0;i<el.length;i++){if(d[el[i].getAttribute('data-recept')]!==true)el[i].parentNode.removeChild(el[i]);}
+  var m=document.querySelectorAll('.more');for(var j=0;j<m.length;j++){var g=m[j].querySelector('.mgrid');if(g&&!g.querySelector('.mcard'))m[j].parentNode.removeChild(m[j]);}
+}).catch(function(){});})();
+</script>
 <!-- Lišta souhlasu s cookies -->
 <style>
   .cc-lista {
