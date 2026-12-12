@@ -16,6 +16,8 @@ import { randomInt } from 'node:crypto';
 import { json, nactiJson, chybaServeru } from './_lib/http.mjs';
 import { slugyProduktu } from './_lib/github.mjs';
 import { sZamkem, rezervuj, prepocitej } from './_lib/stav.mjs';
+import { nactiProdukty } from './_lib/produkty.mjs';
+export { _nastavTestProdukty } from './_lib/produkty.mjs';
 import { mailConfig, kopieProProdejce, transporter } from '../lib/mail.mjs';
 import { fakturaHtml } from './faktura.mjs';
 import { fakturaZObjednavky, zpravaProProdejce } from './objednavka.mjs';
@@ -30,17 +32,6 @@ const PRODANO = {
   cs: n => `Tento balík se mezitím prodal: ${n}. Odebrali jsme ho z košíku.`,
   en: n => `This bundle has just been sold: ${n}. We have removed it from your cart.`
 };
-
-let _testProdukty = null;
-/** Jen pro testy – podstrčí obsah products.json. */
-export function _nastavTestProdukty(d) { _testProdukty = d; }
-
-async function nactiProdukty(siteUrl) {
-  if (_testProdukty) return _testProdukty;
-  const r = await fetch(`${siteUrl}/products.json?v=${Date.now()}`, { headers: { 'Cache-Control': 'no-cache' } });
-  if (!r.ok) throw new Error(`products.json: HTTP ${r.status}`);
-  return r.json();
-}
 
 const nazevVJazyce = (p, jazyk) => jazyk === 'en'
   ? (p.titleEn || String(p.title).replace(/\((\d+) ks\)/, '($1 pcs)').replace(/\((\d+) karet\)/, '($1 cards)'))
@@ -92,6 +83,7 @@ export default async (req, context) => {
       const qty = Number(r?.qty);
       const p = podleSlugu.get(slug);
       if (!p || !Number.isInteger(qty) || qty < 1) { nedostupne.push({ slug, nazev: slug }); continue; }
+      // balík, jehož produkt je stažený (aktivni:false), je nedostupný; produkt mimo products.json se sem vůbec nedostane
       const vyprodano = p.aktivni === false || p.soldout === true || Number(p.stock) === 0;
       const maxKs = p.receptId ? 1 : Math.max(1, Number(p.stock) || 1);
       if (vyprodano || qty > maxKs) { nedostupne.push({ slug, nazev: nazevVJazyce(p, jazyk) }); continue; }

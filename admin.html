@@ -342,6 +342,11 @@
     <p class="token-hint">
       Token vytvořeš na <a href="https://github.com/settings/tokens/new?scopes=repo&description=VoltAdmin" target="_blank">github.com/settings/tokens</a> — potřebuješ scope <strong>repo</strong>. Token se uloží v prohlížeči.
     </p>
+    <div class="settings-row" style="margin-top:12px">
+      <input type="password" class="token-input" id="ps-key" placeholder="PokéSklad API klíč (pro stahování balíků z webu)"/>
+      <button class="btn btn-ghost" onclick="ulozPsKlic()">Uložit klíč</button>
+    </div>
+    <p class="token-hint">Stejný klíč jako POKESKLAD_API_KEY na Netlify. Potřebný jen pro tlačítko „Stáhnout z webu“ u balíků z PokéSkladu. Uloží se v prohlížeči.</p>
   </div>
 
   <!-- TABS -->
@@ -488,6 +493,7 @@ let editImgs = [];
 window.addEventListener('DOMContentLoaded', () => {
   if (ghToken) {
     document.getElementById('gh-token').value = ghToken;
+    document.getElementById('ps-key').value = psKey;
     verifyToken();
   }
   try { fLoad(); } catch(e) { console.error('Fakturace:', e); }
@@ -526,6 +532,7 @@ function toggleSettings() {
 // ── GITHUB API ──
 async function ghGet(path) {
   const r = await fetch(`https://api.github.com/${path}`, {
+    cache: 'no-store',
     headers: { Authorization: `Bearer ${ghToken}`, Accept: 'application/vnd.github.v3+json' }
   });
   if (!r.ok) {
@@ -564,10 +571,69 @@ async function loadFromGitHub() {
     fileSha = file.sha;
     const json = decodeURIComponent(escape(atob(file.content.replace(/\n/g, ''))));
     data = JSON.parse(json);
+    await nactiStavyReceptu();
     renderAll();
     toast('Načteno z GitHubu ✓', 'ok');
   } catch(e) {
     toast('Chyba načítání: ' + e.message, 'err');
+  } finally { hideLoading(); }
+}
+
+// ── BALÍKY Z POKÉSKLADU (produkty s receptId) ──
+// Stažení z webu jde přímo do skladu (Netlify Blobs) – products.json se neukládá, takže to nestojí přestavbu webu.
+let psKey = localStorage.getItem('vic_ps_key') || '';
+let receptStavy = null;   // { receptId: stav } ze skladu; null = nenačteno
+function ulozPsKlic() {
+  psKey = document.getElementById('ps-key').value.trim();
+  localStorage.setItem('vic_ps_key', psKey);
+  toast(psKey ? 'Klíč PokéSkladu uložen ✓' : 'Klíč smazán', 'ok');
+  nactiStavyReceptu().then(renderAll);
+}
+const maRecepty = () => ['bulks', 'singles', 'decks'].some(g => (data[g] || []).some(p => p.receptId));
+async function nactiStavyReceptu() {
+  if (!psKey || !maRecepty()) return;
+  try {
+    // od = velké číslo → žádné objednávky, jen stavy receptů
+    const r = await fetch('/.netlify/functions/web-objednavky?od=999999999', { headers: { 'x-api-key': psKey }, cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    receptStavy = (await r.json()).recepty || {};
+  } catch (e) { receptStavy = null; console.warn('Stavy balíků:', e); }
+}
+function stavReceptuHtml(p) {
+  if (!p.receptId) return '';
+  const st = receptStavy ? receptStavy[p.receptId] : undefined;
+  const styl = c => `display:inline-block;margin-top:4px;font-size:0.72rem;font-weight:700;color:${c}`;
+  if (p.aktivni === false || st === 'zruseno') return `<div style="${styl('var(--red)')}">Staženo – odstraní se při příští dávce z PokéSkladu</div>`;
+  if (st === 'rezervovano') return `<div style="${styl('var(--yellow)')}">Rezervováno – čeká na objednávku</div>`;
+  if (st === 'prodano') return `<div style="${styl('var(--grey)')}">Prodáno</div>`;
+  if (st === 'vystaveno') return `<div style="${styl('#6ee7a8')}">Balík z PokéSkladu – v prodeji</div>`;
+  if (receptStavy) return `<div style="${styl('var(--grey)')}">Balík z PokéSkladu – ve skladu chybí</div>`;
+  return `<div style="${styl('var(--grey)')}">Balík z PokéSkladu${psKey ? '' : ' (stav uvidíš po zadání klíče PokéSkladu)'}</div>`;
+}
+async function stahnoutZWebu(tab, idx) {
+  const p = data[tab][idx];
+  if (!p || !p.receptId) return;
+  if (!psKey) { toast('Nejdřív zadej klíč PokéSkladu v nastavení (GitHub nastavení)', 'err'); document.getElementById('settings-card').style.display = ''; return; }
+  if (!confirm(`Stáhnout „${p.title}“ z webu?\n\nBalík zmizí z nabídky do minuty, bez přestavby webu. Vrátit to nejde – případně ho vystav v PokéSkladu znovu.`)) return;
+  showLoading('Stahuji balík z webu...');
+  try {
+    const r = await fetch('/.netlify/functions/zrusit-recept', {
+      method: 'POST', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': psKey },
+      body: JSON.stringify({ receptIds: [p.receptId] })
+    });
+    const v = await r.json().catch(() => ({}));
+    if (!r.ok || !v.ok) throw new Error(r.status === 401 ? 'neplatný klíč PokéSkladu' : (v.zprava || 'HTTP ' + r.status));
+    if ((v.odmitnuto || []).includes(p.receptId)) {
+      toast('Balík je rezervovaný nebo prodaný – stáhnout ho nejde', 'err');
+    } else {
+      receptStavy = receptStavy || {};
+      receptStavy[p.receptId] = 'zruseno';
+      toast('Staženo z webu ✓ (do minuty zmizí z nabídky)', 'ok');
+    }
+    renderAll();
+  } catch (e) {
+    toast('Stažení se nepovedlo: ' + e.message, 'err');
   } finally { hideLoading(); }
 }
 
@@ -577,6 +643,14 @@ async function saveToGitHub() {
   if (!fileSha) { toast('Nejdřív načti data z GitHubu', 'err'); return; }
   showLoading('Ukládám na GitHub a nasazuji web...');
   try {
+    // ochrana proti přepsání: když products.json mezitím změnil někdo jiný (např. PokéSklad), nic neukládáme
+    const aktualni = await ghGet(`repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}?ref=main&t=${Date.now()}`);
+    if (aktualni.sha !== fileSha) {
+      hideLoading();
+      await loadFromGitHub();
+      toast('Produkty se mezitím změnily, zopakuj úpravu.', 'err');
+      return;
+    }
     const content = btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2))));
     const result = await ghPut(`repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`, {
       message: 'Admin: aktualizace produktů',
@@ -586,6 +660,12 @@ async function saveToGitHub() {
     fileSha = result.content.sha;
     toast('Uloženo! Web se nasazuje (~30s) ✓', 'ok');
   } catch(e) {
+    if (/HTTP 409/.test(e.message)) {           // souběh až při samotném zápisu
+      hideLoading();
+      await loadFromGitHub();
+      toast('Produkty se mezitím změnily, zopakuj úpravu.', 'err');
+      return;
+    }
     toast('Chyba ukládání: ' + e.message, 'err');
   } finally { hideLoading(); }
 }
@@ -634,7 +714,7 @@ function renderTab(tab) {
   list.innerHTML = `
     <table class="product-table">
       <thead><tr>
-        <th>Foto</th><th>Název</th><th>Cena</th><th>Sklad</th><th>Série</th><th style="width:100px"></th>
+        <th>Foto</th><th>Název</th><th>Cena</th><th>Sklad</th><th>Série</th><th style="width:150px"></th>
       </tr></thead>
       <tbody>
         ${items.map((p, i) => productRow(p, i, tab)).join('')}
@@ -649,7 +729,7 @@ function productRow(p, i, tab) {
     : `<span class="stock-badge-low">0 ks</span>`;
   return `<tr>
     <td><img class="prod-img" src="${imgSrc}" onerror="this.style.opacity='0.2'" alt=""/></td>
-    <td><div class="prod-name">${p.title}</div><div class="prod-set">${p.seriesLabel || ''}${p.zdrojSkladNazev ? ' · sklad ' + p.zdrojSkladNazev : ''}</div></td>
+    <td><div class="prod-name">${p.title}</div><div class="prod-set">${p.seriesLabel || ''}${p.zdrojSkladNazev ? ' · sklad ' + p.zdrojSkladNazev : ''}</div>${stavReceptuHtml(p)}</td>
     <td><span class="price-badge">${p.price} Kč</span></td>
     <td>${stockBadge}</td>
     <td style="font-size:0.78rem;color:var(--grey)">${p.seriesLabel || p.series || ''}</td>
@@ -658,9 +738,13 @@ function productRow(p, i, tab) {
         <button class="btn btn-ghost btn-icon btn-sm" onclick="openEditModal('${tab}', ${i})" title="Upravit">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         </button>
-        <button class="btn btn-ghost btn-icon btn-sm" onclick="openDeleteConfirm('${tab}', ${i})" title="Smazat" style="color:var(--red)">
+        ${p.receptId
+          ? (p.aktivni === false || (receptStavy && ['zruseno', 'rezervovano', 'prodano'].includes(receptStavy[p.receptId]))
+              ? ''
+              : `<button class="btn btn-ghost btn-sm" onclick="stahnoutZWebu('${tab}', ${i})" title="Stáhne balík z nabídky bez přestavby webu" style="color:var(--red);white-space:nowrap">Stáhnout z webu</button>`)
+          : `<button class="btn btn-ghost btn-icon btn-sm" onclick="openDeleteConfirm('${tab}', ${i})" title="Smazat" style="color:var(--red)">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-        </button>
+        </button>`}
       </div>
     </td>
   </tr>`;
@@ -1380,6 +1464,8 @@ function saveProduct() {
 
 // ── DELETE ──
 function openDeleteConfirm(tab, idx) {
+  // balík z PokéSkladu se nemaže (změnily by se adresy a sklad by o tom nevěděl) – stahuje se tlačítkem „Stáhnout z webu“
+  if (data[tab][idx] && data[tab][idx].receptId) { stahnoutZWebu(tab, idx); return; }
   deleteTarget = { tab, idx };
   document.getElementById('confirm-name').textContent = data[tab][idx].title;
   document.getElementById('confirm-overlay').classList.add('open');
