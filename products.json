@@ -727,6 +727,65 @@
         "500 cards",
         "Korean edition"
       ]
+    },
+    {
+      "imgs": [
+        "img/pks-gastly-haunter-gengar-9-karet-mxke22700-1.webp"
+      ],
+      "title": "Gastly → Haunter → Gengar (9 karet)",
+      "price": 100,
+      "stock": 1,
+      "series": "mix",
+      "era": "mix",
+      "seriesLabel": "Mix",
+      "type": "Bulk",
+      "desc": "3 evolučních stupňů · 9 různých karet · Originální Pokémon TCG Gastly → Haunter → Gengar (9 karet) — 100 Kč Počet karet v balení: 9 (9 druhů) 1× Gastly (Paldean Fates #055) 1× Gastly (151 #092) 1× Gastly (Phantasmal Flames #054) 1× Gastly (Temporal Forces #102) 1× Haunter (Paldean Fates #056) 1× Haunter (Phantasmal Flames #055) 1× Haunter (151 #093) 1× Haunter (Temporal Forces #103) 1× Gengar (Paldean Fates #057)",
+      "features": [
+        "Near Mint (NM) stav",
+        "Originální neporušené karty",
+        "Bez duplicit",
+        "3 evolučních stupňů",
+        "9 karet"
+      ],
+      "featured": false,
+      "addedAt": "2026-12-12",
+      "source": "pokesklad",
+      "pokeskladId": "5698e5f0-96a2-425b-b66a-7dcc75465e07",
+      "receptId": "5698e5f0-96a2-425b-b66a-7dcc75465e07",
+      "aktivni": true,
+      "zdrojSklad": "spolecny",
+      "zdrojSkladNazev": "Společný"
+    },
+    {
+      "imgs": [
+        "img/pks-evolucni-pokemon-bulk-123-karet-mxke22le1-1.webp",
+        "img/pks-evolucni-pokemon-bulk-123-karet-mxke22le1-2.webp",
+        "img/pks-evolucni-pokemon-bulk-123-karet-mxke22le1-3.webp",
+        "img/pks-evolucni-pokemon-bulk-123-karet-mxke22le1-4.webp",
+        "img/pks-evolucni-pokemon-bulk-123-karet-mxke22le1-5.webp"
+      ],
+      "title": "Evoluční Pokémon Bulk (123 karet)",
+      "price": 350,
+      "stock": 1,
+      "series": "mix",
+      "era": "mix",
+      "seriesLabel": "Mix",
+      "type": "Bulk",
+      "desc": "58 vývojových linií · 57 ze stejného setu Evoluční Pokémon Bulk (123 karet) — 350 Kč Počet karet v balení: 123 (120 druhů) 1× Accelgor (White Flare #009) 1× Aggron (Twilight Masquerade #122) 1× Applin (Twilight Masquerade #017) 2× Archaludon (Phantasmal Flames #075) 1× Ariados (Twilight Masquerade #005) 1× Aron (Twilight Masquerade #120) 1× Axew (Shrouded Fable #044) 1× Blitzle (White Flare #031) 1× Boldore (White Flare #047) 1× Braviary (Black Bolt #078) 1× Clefable (Twilight Masquerade #079) 1× Clefairy (Twilight Masquerade #078) 1× Corphish (Twilight Masquerade #047) 1× Cottonee (Paldean Fates #034) 1× Crawdaunt (Twilight Masquerade #048) 2× Dartrix (Shrouded Fable #004) 1× Decidueye (Shrouded Fable #005) 1× Deerling (White Flare #006) 1× Deino (White Flare #065) 1× Dewott (White Flare #022) 1× Dipplin (Twilight Masquerade #018) 1× Drowzee (Shrouded Fable #016) 1× Ducklett (White Flare #025) 1× Duraludon (Phantasmal Flames #074) 1× Duraludon (Stellar Crown #106) 1× Dusclops (Shrouded Fable #019) 1× Duskull (Shrouded Fable #018) 1× Eevee (Shrouded Fable #050) 1× Feebas (Twilight Masquerade #049) 1× Ferroseed (White Flare #068) 1× Ferrothorn (White Flare #069) 1× Finizen (Twilight Masquerade #059) 1× Fraxure (Shrouded Fable #045) 1× Froakie (Twilight Masquerade #056) 1× Frogadier (Twilight Masquerade #057) 1× Galvantula (White Flare #034) 1× Galvantula (Shrouded Fable #002) 1× Garbodor (White Flare #060) 1× Gastly (Paldean Fates #055) 1× Gengar (Paldean Fates #057) 1× Gigali",
+      "features": [
+        "Near Mint (NM) stav",
+        "Originální neporušené karty",
+        "58 kompletních vývojových linií",
+        "123 karet"
+      ],
+      "featured": false,
+      "addedAt": "2026-12-12",
+      "source": "pokesklad",
+      "pokeskladId": "364a5342-4e3f-4bbf-8737-4d3807247921",
+      "receptId": "364a5342-4e3f-4bbf-8737-4d3807247921",
+      "aktivni": true,
+      "zdrojSklad": "spolecny",
+      "zdrojSkladNazev": "Společný"
     }
   ],
   "singles": [
