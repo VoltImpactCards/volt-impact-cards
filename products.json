@@ -814,7 +814,7 @@
       "source": "pokesklad",
       "pokeskladId": "9c28886d-4cb9-42e0-8c57-20081309a95a",
       "receptId": "9c28886d-4cb9-42e0-8c57-20081309a95a",
-      "aktivni": true,
+      "aktivni": false,
       "zdrojSklad": "spolecny",
       "zdrojSkladNazev": "Společný"
     },
@@ -844,6 +844,72 @@
       "source": "pokesklad",
       "pokeskladId": "feef42de-637d-4f85-a83f-f6d6393adc25",
       "receptId": "feef42de-637d-4f85-a83f-f6d6393adc25",
+      "aktivni": false,
+      "zdrojSklad": "spolecny",
+      "zdrojSkladNazev": "Společný"
+    },
+    {
+      "imgs": [
+        "img/pks-vodni-pokemoni-bulk-137-karet-mxlspix10-1.webp",
+        "img/pks-vodni-pokemoni-bulk-137-karet-mxlspix10-2.webp",
+        "img/pks-vodni-pokemoni-bulk-137-karet-mxlspix10-3.webp",
+        "img/pks-vodni-pokemoni-bulk-137-karet-mxlspix10-4.webp",
+        "img/pks-vodni-pokemoni-bulk-137-karet-mxlspix10-5.webp",
+        "img/pks-vodni-pokemoni-bulk-137-karet-mxlspix10-6.webp"
+      ],
+      "title": "Vodní Pokémoni — Bulk (137 karet)",
+      "price": 400,
+      "stock": 1,
+      "series": "mix",
+      "era": "mix",
+      "seriesLabel": "Mix",
+      "type": "Bulk",
+      "desc": "Pouze vodní Pokémoni · 137 unikátních karet bez duplikátů Vodní Pokémoni — Bulk (137 karet) — 400 Kč Počet karet v balení: 137 (137 druhů) 1× Alomomola (Black Bolt #024) 1× Alomomola (Scarlet & Violet #048) 1× Arctibax (Paldea Evolved #059) 1× Articuno (Journey Together #032) 1× Azumarill (Paldea Evolved #045) 1× Azumarill (Stellar Crown #034) 1× Basculin (White Flare #024) 1× Beartic (Obsidian Flames #054) 1× Bruxish (Scarlet & Violet #051) 1× Buizel (Obsidian Flames #048) 1× Buizel (Scarlet & Violet #046) 1× Cetitan (Scarlet & Violet #060) 1× Cetoddle (Paldea Evolved #053) 1× Cetoddle (Paldea Evolved #054) 1× Cetoddle (Scarlet & Violet #059) 1× Cetoddle (Scarlet & Violet #058) 1× Clauncher (Scarlet & Violet #049) 1× Clawitzer (Scarlet & Violet #050) 1× Cloyster (151 #091) 1× Corphish (Twilight Masquerade #047) 1× Crabominable (Stellar Crown #042) 1× Cramorant (Twilight Masquerade #058) 1× Crawdaunt (Twilight Masquerade #048) 1× Croconaw (Temporal Forces #040) 1× Cryogonal (Black Bolt #027) 1× Cubchoo (Black Bolt #025) 1× Cubchoo (Obsidian Flames #053) 1× Delibird (Paldea Evolved #046) 1× Dewgong (151 #087) 1× Dewgong (Phantasmal Flames #022) 1× Dewott (White Flare #022) 1× Dondozo (Paradox Rift #055) 1× Drednaw (Stellar Crown #044) 1× Ducklett (White Flare #025) 1× Feebas (Twilight Masquerade #049) 1× Finizen (Obsidian Flames #061) 1× Finizen (Twilight Masquerade #059) 1× Finneon (Stellar Crown #035) 1× Floatzel (Obsidian Flames #049) 1× Floatzel (Scarlet & Violet #047) 1× ",
+      "features": [
+        "Near Mint (NM) stav",
+        "Originální neporušené karty",
+        "Bez duplicit",
+        "Pouze vodní Pokémoni",
+        "137 karet"
+      ],
+      "featured": false,
+      "addedAt": "2026-12-13",
+      "source": "pokesklad",
+      "pokeskladId": "0e5a9658-f56f-4817-bdfc-53a508949f8a",
+      "receptId": "0e5a9658-f56f-4817-bdfc-53a508949f8a",
+      "aktivni": true,
+      "zdrojSklad": "spolecny",
+      "zdrojSkladNazev": "Společný"
+    },
+    {
+      "imgs": [
+        "img/pks-master-set-151-121-karet-mxlsplba1-1.webp",
+        "img/pks-master-set-151-121-karet-mxlsplba1-2.webp",
+        "img/pks-master-set-151-121-karet-mxlsplba1-3.webp",
+        "img/pks-master-set-151-121-karet-mxlsplba1-4.webp",
+        "img/pks-master-set-151-121-karet-mxlsplba1-5.webp",
+        "img/pks-master-set-151-121-karet-mxlsplba1-6.webp"
+      ],
+      "title": "Master Set: 151 (121 karet)",
+      "price": 400,
+      "stock": 1,
+      "series": "mix",
+      "era": "mix",
+      "seriesLabel": "Mix",
+      "type": "Bulk",
+      "desc": "Scarlet & Violet · 121 unikátních karet bez duplikátů Master Set: 151 (121 karet) — 400 Kč Počet karet v balení: 121 (121 druhů) 1× Bulbasaur (151 #001) 1× Ivysaur (151 #002) 1× Charmander (151 #004) 1× Charmeleon (151 #005) 1× Squirtle (151 #007) 1× Wartortle (151 #008) 1× Caterpie (151 #010) 1× Metapod (151 #011) 1× Butterfree (151 #012) 1× Weedle (151 #013) 1× Kakuna (151 #014) 1× Pidgey (151 #016) 1× Pidgeotto (151 #017) 1× Pidgeot (151 #018) 1× Rattata (151 #019) 1× Raticate (151 #020) 1× Spearow (151 #021) 1× Fearow (151 #022) 1× Ekans (151 #023) 1× Pikachu (151 #025) 1× Sandshrew (151 #027) 1× Sandslash (151 #028) 1× Nidoran♀ (151 #029) 1× Nidorina (151 #030) 1× Nidoqueen (151 #031) 1× Nidoran♂ (151 #032) 1× Nidorino (151 #033) 1× Clefairy (151 #035) 1× Clefable (151 #036) 1× Vulpix (151 #037) 1× Jigglypuff (151 #039) 1× Zubat (151 #041) 1× Golbat (151 #042) 1× Oddish (151 #043) 1× Gloom (151 #044) 1× Paras (151 #046) 1× Parasect (151 #047) 1× Venonat (151 #048) 1× Venomoth (151 #049) 1× Diglett (151 #050) 1× Dugtrio (151 #051) 1× Meowth (151 #052) 1× Persian (151 #053) 1× Psyduck (151 #054) 1× Golduck (151 #055) 1× Mankey (151 #056) 1× Primeape (151 #057) 1× Growlithe (151 #058) 1× Arcanine (151 #059) 1× Poliwag (151 #060) 1× Poliwhirl (151 #061) 1× Poliwrath (151 #062) 1× Abra (151 #063) 1× Kadabra (151 #064) 1× Machop (151 #066) 1× Machoke (151 #067) 1× Bellsprout (151 #069) 1× Victreebel (151 #071) 1× Tentacool (151 #072) 1× Tentacruel (151 #073) 1× Geodude (151 #0",
+      "features": [
+        "Near Mint (NM) stav",
+        "Originální neporušené karty",
+        "Bez duplicit",
+        "Edice 151",
+        "121 karet"
+      ],
+      "featured": false,
+      "addedAt": "2026-12-13",
+      "source": "pokesklad",
+      "pokeskladId": "373fab11-3fae-47e4-ae62-92fdfd158e2c",
+      "receptId": "373fab11-3fae-47e4-ae62-92fdfd158e2c",
       "aktivni": true,
       "zdrojSklad": "spolecny",
       "zdrojSkladNazev": "Společný"
