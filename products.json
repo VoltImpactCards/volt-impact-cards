@@ -288,36 +288,6 @@
     },
     {
       "imgs": [
-        "img/flames34_1.jpg",
-        "img/flames34_2.jpg"
-      ],
-      "title": "Phantasmal Flames Bulk (34 ks)",
-      "price": 100,
-      "stock": 1,
-      "series": "flames",
-      "era": "mega",
-      "seriesLabel": "Phantasmal Flames",
-      "type": "Bulk",
-      "desc": "34 karet z kolekce Mega Evolutions: Phantasmal Flames bez duplicit. Menší balíček pro doplnění kolekce.",
-      "features": [
-        "Near Mint (NM) stav",
-        "Originální neporušené karty",
-        "34 karet bez duplicit",
-        "Kolekce Phantasmal Flames",
-        "Originální karty"
-      ],
-      "featured": false,
-      "descEn": "34 cards from the Mega Evolution: Phantasmal Flames set, no duplicates. A smaller lot to complete your collection.",
-      "featuresEn": [
-        "Near Mint (NM) condition",
-        "Genuine undamaged cards",
-        "34 cards, no duplicates",
-        "Phantasmal Flames set",
-        "Genuine cards"
-      ]
-    },
-    {
-      "imgs": [
         "img/img_1795_5.jpg",
         "img/img_1796_5.jpg",
         "img/img_1798_5.jpg",
@@ -325,7 +295,7 @@
         "img/img_0801_3.jpg"
       ],
       "title": "Japonský Bulk (500 ks)",
-      "price": 1100,
+      "price": 750,
       "stock": 4,
       "series": "japan",
       "era": "mix",
@@ -347,65 +317,6 @@
         "Genuine undamaged cards",
         "500 cards",
         "Japanese edition",
-        "Genuine cards"
-      ]
-    },
-    {
-      "imgs": [
-        "img/img_1603.jpg",
-        "img/img_1604.jpg"
-      ],
-      "title": "Mega Evolutions Bulk (56 ks)",
-      "price": 200,
-      "stock": 3,
-      "series": "mega",
-      "era": "mega",
-      "seriesLabel": "Mega Evolutions",
-      "type": "Bulk",
-      "desc": "56 karet z kolekce Mega Evolutions bez duplicit.",
-      "features": [
-        "56 karet bez duplicit",
-        "Kolekce Mega Evolutions",
-        "Near Mint (NM) stav",
-        "Originální karty"
-      ],
-      "featured": false,
-      "descEn": "56 cards from the Mega Evolution set, no duplicates.",
-      "featuresEn": [
-        "56 cards, no duplicates",
-        "Mega Evolution set",
-        "Near Mint (NM) condition",
-        "Genuine cards"
-      ]
-    },
-    {
-      "imgs": [
-        "img/img_1506.jpg",
-        "img/img_1507.jpg",
-        "img/img_1508.jpg",
-        "img/img_1509.jpg",
-        "img/img_1510.jpg"
-      ],
-      "title": "Mega Evolutions Bulk (95 ks)",
-      "price": 300,
-      "stock": 3,
-      "series": "mega",
-      "seriesLabel": "Mega Evolutions",
-      "type": "Bulk",
-      "desc": "95 karet z kolekce Mega Evolutions bez duplicit.",
-      "features": [
-        "88 karet bez duplicit",
-        "Kolekce Mega Evolutions",
-        "Near Mint (NM) stav",
-        "Originální karty"
-      ],
-      "era": "mega",
-      "featured": false,
-      "descEn": "95 cards from the Mega Evolution set, no duplicates.",
-      "featuresEn": [
-        "88 cards, no duplicates",
-        "Mega Evolution set",
-        "Near Mint (NM) condition",
         "Genuine cards"
       ]
     },
@@ -524,66 +435,13 @@
     },
     {
       "imgs": [
-        "img/img_1324.jpg",
-        "img/img_1325.jpg"
-      ],
-      "title": "Prismatic Evolutions Bulk (50 ks)",
-      "price": 150,
-      "stock": 3,
-      "series": "prismatic",
-      "era": "sv",
-      "seriesLabel": "Prismatic Evolutions",
-      "type": "Bulk",
-      "desc": "Prismatic Evolutions Bulk, 50 karet bez duplicit.",
-      "features": [
-        "Near Mint (NM) stav",
-        "Originální neporušené karty",
-        "Originální karty",
-        "Bez duplicit"
-      ],
-      "featured": false,
-      "descEn": "Prismatic Evolutions bulk, 50 cards without duplicates.",
-      "featuresEn": [
-        "Near Mint (NM) condition",
-        "Genuine undamaged cards",
-        "Genuine cards",
-        "No duplicates"
-      ]
-    },
-    {
-      "imgs": [
-        "img/img_1511.jpg",
-        "img/img_1512.jpg",
-        "img/img_1513.jpg"
-      ],
-      "title": "Mix Bulk (100 ks)",
-      "price": 250,
-      "stock": 1,
-      "series": "mix",
-      "era": "sv",
-      "seriesLabel": "Mix",
-      "type": "Bulk",
-      "desc": "100 náhodně namíchaných karet z éry Scarlet & Violet.",
-      "features": [
-        "Near Mint (NM) stav",
-        "Originální neporušené karty"
-      ],
-      "featured": false,
-      "descEn": "100 randomly mixed cards from the Scarlet & Violet era.",
-      "featuresEn": [
-        "Near Mint (NM) condition",
-        "Genuine undamaged cards"
-      ]
-    },
-    {
-      "imgs": [
         "img/img_1616.jpg",
         "img/img_1617.jpg",
         "img/img_1618.jpg",
         "img/img_1620.jpg"
       ],
       "title": "Ultra Pack (100 ks)",
-      "price": 300,
+      "price": 270,
       "stock": 3,
       "series": "mix",
       "era": "mix",
@@ -617,7 +475,7 @@
         "img/img_1661.jpg"
       ],
       "title": "Evolution set – Lost Origin",
-      "price": 300,
+      "price": 260,
       "stock": 1,
       "series": "lost",
       "era": "swsh",
@@ -626,6 +484,7 @@
       "desc": "Obsahuje zejména evoluční linie karet ze série Lost Origin. Originální karty ve stavu Lightly Played (LP) – místy drobné oděrky. Bez duplicit.",
       "features": [
         "Lightly Played (LP) stav",
+        "Originální neporušené karty",
         "Originální karty",
         "Bez duplicit",
         "80 ks"
@@ -670,41 +529,12 @@
     },
     {
       "imgs": [
-        "img/img_1710.jpg",
-        "img/img_1711.jpg",
-        "img/img_1712.jpg",
-        "img/img_1713.jpg"
-      ],
-      "title": "Mega Evolutions Bulk (84 ks)",
-      "price": 250,
-      "stock": 4,
-      "series": "mega",
-      "era": "mega",
-      "seriesLabel": "Mega Evolutions",
-      "type": "Bulk",
-      "desc": "84 karet bez duplicit podle fotografie. Stav Near Mint (NM). Všechny karty jsou ze série Mega Evolutions.",
-      "features": [
-        "Near Mint (NM) stav",
-        "Originální neporušené karty",
-        "Bez duplicit"
-      ],
-      "featured": false,
-      "addedAt": "2026-08-15",
-      "descEn": "84 cards without duplicates as shown in the photo. Near Mint (NM) condition. All cards are from the Mega Evolution set.",
-      "featuresEn": [
-        "Near Mint (NM) condition",
-        "Genuine undamaged cards",
-        "No duplicates"
-      ]
-    },
-    {
-      "imgs": [
         "img/img_1800_2.jpg",
         "img/img_1801_2.jpg",
         "img/img_0801_2.jpg"
       ],
       "title": "Korejský Bulk (500 ks)",
-      "price": 1000,
+      "price": 700,
       "stock": 2,
       "series": "korean",
       "era": "mix",
