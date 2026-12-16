@@ -707,7 +707,7 @@
       "source": "pokesklad",
       "pokeskladId": "0e5a9658-f56f-4817-bdfc-53a508949f8a",
       "receptId": "0e5a9658-f56f-4817-bdfc-53a508949f8a",
-      "aktivni": true,
+      "aktivni": false,
       "zdrojSklad": "spolecny",
       "zdrojSkladNazev": "Společný"
     },
@@ -740,6 +740,69 @@
       "source": "pokesklad",
       "pokeskladId": "373fab11-3fae-47e4-ae62-92fdfd158e2c",
       "receptId": "373fab11-3fae-47e4-ae62-92fdfd158e2c",
+      "aktivni": false,
+      "zdrojSklad": "spolecny",
+      "zdrojSkladNazev": "Společný"
+    },
+    {
+      "imgs": [
+        "img/pks-master-set-white-flare-70-karet-mxqam3g40-1.webp",
+        "img/pks-master-set-white-flare-70-karet-mxqam3g40-2.webp",
+        "img/pks-master-set-white-flare-70-karet-mxqam3g40-3.webp"
+      ],
+      "title": "Master Set: White Flare (70 karet)",
+      "price": 250,
+      "stock": 1,
+      "series": "mix",
+      "era": "mix",
+      "seriesLabel": "Mix",
+      "type": "Bulk",
+      "desc": "Scarlet & Violet · 70 unikátních karet bez duplikátů Master Set: White Flare (70 karet) — 250 Kč Počet karet v balení: 70 (70 druhů) 1× Sewaddle (White Flare #001) 1× Swadloon (White Flare #002) 1× Leavanny (White Flare #003) 1× Cottonee (White Flare #004) 1× Deerling (White Flare #006) 1× Sawsbuck (White Flare #007) 1× Shelmet (White Flare #008) 1× Accelgor (White Flare #009) 1× Tepig (White Flare #011) 1× Pignite (White Flare #012) 1× Pansear (White Flare #014) 1× Simisear (White Flare #015) 1× Litwick (White Flare #016) 1× Lampent (White Flare #017) 1× Heatmor (White Flare #019) 1× Oshawott (White Flare #021) 1× Dewott (White Flare #022) 1× Basculin (White Flare #024) 1× Ducklett (White Flare #025) 1× Swanna (White Flare #026) 1× Vanillite (White Flare #027) 1× Vanillish (White Flare #028) 1× Vanilluxe (White Flare #029) 1× Blitzle (White Flare #031) 1× Zebstrika (White Flare #032) 1× Joltik (White Flare #033) 1× Galvantula (White Flare #034) 1× Stunfisk (White Flare #035) 1× Woobat (White Flare #036) 1× Swoobat (White Flare #037) 1× Sigilyph (White Flare #038) 1× Yamask (White Flare #039) 1× Gothita (White Flare #041) 1× Gothorita (White Flare #042) 1× Frillish (White Flare #044) 1× Roggenrola (White Flare #046) 1× Boldore (White Flare #047) 1× Gigalith (White Flare #048) 1× Sawk (White Flare #049) 1× Archen (White Flare #050) 1× Mienfoo (White Flare #052) 1× Mienshao (White Flare #053) 1× Purrloin (White Flare #055) 1× Liepard (White Flare #056) 1× Scraggy (White Flare #",
+      "features": [
+        "Near Mint (NM) stav",
+        "Originální neporušené karty",
+        "Bez duplicit",
+        "Edice White Flare",
+        "70 karet"
+      ],
+      "featured": false,
+      "addedAt": "2026-12-16",
+      "source": "pokesklad",
+      "pokeskladId": "fc27541e-babb-4643-985e-1b5f97e09f3b",
+      "receptId": "fc27541e-babb-4643-985e-1b5f97e09f3b",
+      "aktivni": true,
+      "zdrojSklad": "spolecny",
+      "zdrojSkladNazev": "Společný"
+    },
+    {
+      "imgs": [
+        "img/pks-evolucni-pokemon-bulk-150-karet-mxqam4t91-1.webp",
+        "img/pks-evolucni-pokemon-bulk-150-karet-mxqam4t91-2.webp",
+        "img/pks-evolucni-pokemon-bulk-150-karet-mxqam4t91-3.webp",
+        "img/pks-evolucni-pokemon-bulk-150-karet-mxqam4t91-4.webp",
+        "img/pks-evolucni-pokemon-bulk-150-karet-mxqam4t91-5.webp",
+        "img/pks-evolucni-pokemon-bulk-150-karet-mxqam4t91-6.webp"
+      ],
+      "title": "Evoluční Pokémon Bulk (150 karet)",
+      "price": 450,
+      "stock": 1,
+      "series": "mix",
+      "era": "mix",
+      "seriesLabel": "Mix",
+      "type": "Bulk",
+      "desc": "56 vývojových linií · 56 ze stejného setu Evoluční Pokémon Bulk (150 karet) — 450 Kč Počet karet v balení: 150 (150 druhů) 1× Abra (Mega Evolution #054) 1× Aggron (Twilight Masquerade #122) 1× Annihilape (Paldean Fates #047) 1× Applin (Twilight Masquerade #017) 1× Aron (Twilight Masquerade #120) 1× Blipbug (Paradox Rift #010) 1× Boldore (White Flare #047) 1× Buneary (Mega Evolution #107) 1× Butterfree (151 #012) 1× Caterpie (151 #010) 1× Centiskorch (Mega Evolution #030) 1× Clefable (Twilight Masquerade #079) 1× Clefairy (Twilight Masquerade #078) 1× Conkeldurr (Twilight Masquerade #105) 1× Crobat (Shrouded Fable #029) 1× Crobat (Paradox Rift #112) 1× Dartrix (Shrouded Fable #004) 1× Decidueye (Shrouded Fable #005) 1× Dewott (White Flare #022) 1× Dipplin (Twilight Masquerade #018) 1× Dottler (Paradox Rift #011) 1× Drizzile (Mega Evolution #040) 1× Duosion (Black Bolt #038) 1× Eelektrik (Obsidian Flames #068) 1× Eelektross (Obsidian Flames #069) 1× Eevee (Shrouded Fable #050) 1× Ferroseed (White Flare #068) 1× Ferrothorn (White Flare #069) 1× Finizen (Twilight Masquerade #059) 1× Flabébé (Twilight Masquerade #086) 1× Floette (Twilight Masquerade #087) 1× Florges (Twilight Masquerade #088) 1× Flygon (Phantasmal Flames #053) 1× Galvantula (White Flare #034) 1× Garganacl (Mega Evolution #084) 1× Gastly (Paldean Fates #055) 1× Gengar (Paldean Fates #057) 1× Gigalith (White Flare #048) 1× Glimmet (Twilight Masquerade #108) 1× Glimmora (Twilight Masquerade #109) 1× Gloom (Phantasmal",
+      "features": [
+        "Near Mint (NM) stav",
+        "Originální neporušené karty",
+        "Bez duplicit",
+        "56 kompletních vývojových linií",
+        "150 karet"
+      ],
+      "featured": false,
+      "addedAt": "2026-12-16",
+      "source": "pokesklad",
+      "pokeskladId": "f9e3f05a-253f-4c9a-8558-e1b7dcd33406",
+      "receptId": "f9e3f05a-253f-4c9a-8558-e1b7dcd33406",
       "aktivni": true,
       "zdrojSklad": "spolecny",
       "zdrojSkladNazev": "Společný"
