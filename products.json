@@ -383,7 +383,8 @@
         "Genuine cards",
         "No duplicates",
         "80 cards"
-      ]
+      ],
+      "podkategorie": "master"
     },
     {
       "imgs": [
@@ -967,7 +968,8 @@
       "receptId": "55db5a15-3d7a-4d2e-b4d5-9004a4a2af41",
       "aktivni": true,
       "zdrojSklad": "spolecny",
-      "zdrojSkladNazev": "Společný"
+      "zdrojSkladNazev": "Společný",
+      "podkategorie": "typ"
     },
     {
       "imgs": [
