@@ -344,6 +344,16 @@
       font-size: 0.78rem; color: var(--grey); margin-bottom: 8px; margin-top: -8px;
     }
     .filter-count span { color: var(--yellow); font-weight: 700; }
+    /* podkategorie mixů karet */
+    .podkat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+    .podkat { display: inline-flex; align-items: center; gap: 7px; background: var(--surface2); border: 1px solid var(--border2);
+      color: var(--grey); border-radius: 999px; padding: 8px 16px; font-family: inherit; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+    .podkat:hover { color: var(--white); border-color: rgba(245,197,24,0.45); }
+    .podkat.on { color: #1a1400; background: var(--yellow); border-color: var(--yellow); }
+    .podkat .pk-n { font-size: 0.72rem; font-weight: 800; opacity: .7; }
+    .podkat .pk-n:empty { display: none; }
+    .podkat[hidden] { display: none; }
     .product-card.hidden, .deck-card.hidden, .single-card.hidden { display: none; }
     .grid-empty { display: none; color: var(--grey); font-size: 0.9rem; text-align: center; padding: 30px 0; grid-column: 1/-1; }
     .no-results {
@@ -942,7 +952,7 @@
   <div class="section-header">
     <div class="section-tag">↓ Shop</div>
     <h2 class="section-title">Bulk <span>sets</span></h2>
-    <p class="section-sub">Complete sets and mixed lots – click for details</p>
+    <p class="section-sub">Evolution mixes, master sets and mixes by type – click for details</p>
   </div>
 
   <!-- FILTRY -->
@@ -1037,79 +1047,80 @@
   </div>
   <div class="filter-count" id="filter-count">Showing <span id="count-num">…</span> of <span id="count-total">…</span> products</div>
 
+  <!-- Podkategorie mixů -->
+  <div class="podkat-pills" id="podkat-pills" role="group" aria-label="Bulk type">
+    <button type="button" class="podkat on" data-podkat="all" onclick="nastavPodkat('all')">All<span class="pk-n" id="pk-n-all"></span></button>
+    <button type="button" class="podkat" data-podkat="evoluce" onclick="nastavPodkat('evoluce')">Evolution mixes<span class="pk-n" id="pk-n-evoluce"></span></button>
+    <button type="button" class="podkat" data-podkat="master" onclick="nastavPodkat('master')">Master sets<span class="pk-n" id="pk-n-master"></span></button>
+    <button type="button" class="podkat" data-podkat="typ" onclick="nastavPodkat('typ')">Mixes by type<span class="pk-n" id="pk-n-typ"></span></button>
+    <button type="button" class="podkat" data-podkat="ostatni" onclick="nastavPodkat('ostatni')">Other mixes<span class="pk-n" id="pk-n-ostatni"></span></button>
+  </div>
+
   <div class="product-grid" id="product-grid">
     <!--PRERENDER:bulks-->
-<div class="product-card prerendered featured">
+<div class="product-card prerendered featured" data-podkat="ostatni">
     <div class="product-img-wrap"><img src="/img/s/img_1616.jpg.webp" srcset="/img/s/img_1616.jpg.webp 400w, /img/m/img_1616.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/img_1616.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Ultra Pack (100 pcs)" width="400" height="400" decoding="async"/><span class="featured-badge">⭐ Recommended</span><span class="stock-badge">3 pcs</span><span class="product-type-badge">Mix</span></div>
-    <div class="product-info"><h3><a class="card-link" href="/en/card/ultra-pack-100-ks/">Ultra Pack (100 pcs)</a></h3><div class="product-price">300 <small>CZK</small></div></div>
+    <div class="product-info"><h3><a class="card-link" href="/en/card/ultra-pack-100-ks/">Ultra Pack (100 pcs)</a></h3><div class="product-price">270 <small>CZK</small></div></div>
   </div>
-<div class="product-card prerendered featured">
+<div class="product-card prerendered featured" data-podkat="evoluce">
     <div class="product-img-wrap"><img src="/img/s/img_1659.jpg.webp" srcset="/img/s/img_1659.jpg.webp 400w, /img/m/img_1659.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/img_1659.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Evolution set – Lost Origin" width="400" height="400" decoding="async"/><span class="featured-badge">⭐ Recommended</span><span class="stock-badge">1 pcs</span><span class="product-type-badge">Lost Origin</span></div>
-    <div class="product-info"><h3><a class="card-link" href="/en/card/evolution-set-lost-origin/">Evolution set – Lost Origin</a></h3><div class="product-price">300 <small>CZK</small></div></div>
+    <div class="product-info"><h3><a class="card-link" href="/en/card/evolution-set-lost-origin/">Evolution set – Lost Origin</a></h3><div class="product-price">260 <small>CZK</small></div></div>
   </div>
-<div class="product-card prerendered">
+<div class="product-card prerendered" data-podkat="ostatni">
     <div class="product-img-wrap"><img src="/img/s/img_1321.jpg.webp" srcset="/img/s/img_1321.jpg.webp 400w, /img/m/img_1321.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/img_1321.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Phantasmal Flames Bulk (71 pcs)" width="400" height="400" decoding="async"/><span class="stock-badge">3 pcs</span><span class="product-type-badge">Phantasmal Flames</span></div>
     <div class="product-info"><h3><a class="card-link" href="/en/card/phantasmal-flames-bulk-71-ks/">Phantasmal Flames Bulk (71 pcs)</a></h3><div class="product-price">250 <small>CZK</small></div></div>
   </div>
-<div class="product-card prerendered">
-    <div class="product-img-wrap"><img src="/img/s/flames34_1.jpg.webp" srcset="/img/s/flames34_1.jpg.webp 400w, /img/m/flames34_1.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/flames34_1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Phantasmal Flames Bulk (34 pcs)" width="400" height="400" decoding="async"/><span class="stock-badge">1 pcs</span><span class="product-type-badge">Phantasmal Flames</span></div>
-    <div class="product-info"><h3><a class="card-link" href="/en/card/phantasmal-flames-bulk-34-ks/">Phantasmal Flames Bulk (34 pcs)</a></h3><div class="product-price">100 <small>CZK</small></div></div>
+<div class="product-card prerendered" data-podkat="ostatni">
+    <div class="product-img-wrap"><img src="/img/s/img_1795_5.jpg.webp" srcset="/img/s/img_1795_5.jpg.webp 400w, /img/m/img_1795_5.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/img_1795_5.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Japanese Bulk (500 pcs)" width="400" height="400" decoding="async"/><span class="stock-badge">4 pcs</span><span class="product-type-badge">Japan/Korea</span></div>
+    <div class="product-info"><h3><a class="card-link" href="/en/card/japonsky-bulk-500-ks/">Japanese Bulk (500 pcs)</a></h3><div class="product-price">750 <small>CZK</small></div></div>
   </div>
-<div class="product-card prerendered">
-    <div class="product-img-wrap"><img src="/img/s/img_1795_5.jpg.webp" srcset="/img/s/img_1795_5.jpg.webp 400w, /img/m/img_1795_5.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/img_1795_5.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Japanese Bulk (500 pcs)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">4 pcs</span><span class="product-type-badge">Japan/Korea</span></div>
-    <div class="product-info"><h3><a class="card-link" href="/en/card/japonsky-bulk-500-ks/">Japanese Bulk (500 pcs)</a></h3><div class="product-price">1,100 <small>CZK</small></div></div>
-  </div>
-<div class="product-card prerendered">
-    <div class="product-img-wrap"><img src="/img/s/img_1603.jpg.webp" srcset="/img/s/img_1603.jpg.webp 400w, /img/m/img_1603.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/img_1603.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Mega Evolutions Bulk (56 pcs)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">3 pcs</span><span class="product-type-badge">Mega Evolutions</span></div>
-    <div class="product-info"><h3><a class="card-link" href="/en/card/mega-evolutions-bulk-56-ks/">Mega Evolutions Bulk (56 pcs)</a></h3><div class="product-price">200 <small>CZK</small></div></div>
-  </div>
-<div class="product-card prerendered">
-    <div class="product-img-wrap"><img src="/img/s/img_1506.jpg.webp" srcset="/img/s/img_1506.jpg.webp 400w, /img/m/img_1506.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/img_1506.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Mega Evolutions Bulk (95 pcs)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">3 pcs</span><span class="product-type-badge">Mega Evolutions</span></div>
-    <div class="product-info"><h3><a class="card-link" href="/en/card/mega-evolutions-bulk-95-ks/">Mega Evolutions Bulk (95 pcs)</a></h3><div class="product-price">300 <small>CZK</small></div></div>
-  </div>
-<div class="product-card prerendered">
+<div class="product-card prerendered" data-podkat="ostatni">
     <div class="product-img-wrap"><img src="/img/s/jt_mix100_1.jpg.webp" srcset="/img/s/jt_mix100_1.jpg.webp 400w, /img/m/jt_mix100_1.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/jt_mix100_1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Journey Together Mix (100 pcs)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">3 pcs</span><span class="product-type-badge">Journey Together</span></div>
     <div class="product-info"><h3><a class="card-link" href="/en/card/journey-together-mix-100-ks/">Journey Together Mix (100 pcs)</a></h3><div class="product-price">250 <small>CZK</small></div></div>
   </div>
-<div class="product-card prerendered">
+<div class="product-card prerendered" data-podkat="ostatni">
     <div class="product-img-wrap"><img src="/img/s/sfa_48_1.jpg.webp" srcset="/img/s/sfa_48_1.jpg.webp 400w, /img/m/sfa_48_1.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/sfa_48_1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Shrouded Fable Bulk (48 pcs)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">2 pcs</span><span class="product-type-badge">Shrouded Fable</span></div>
     <div class="product-info"><h3><a class="card-link" href="/en/card/shrouded-fable-bulk-48-ks/">Shrouded Fable Bulk (48 pcs)</a></h3><div class="product-price">150 <small>CZK</small></div></div>
   </div>
-<div class="product-card prerendered">
+<div class="product-card prerendered" data-podkat="ostatni">
     <div class="product-img-wrap"><img src="/img/s/img_1295.jpg.webp" srcset="/img/s/img_1295.jpg.webp 400w, /img/m/img_1295.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/img_1295.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Obsidian Flames Bulk (82 pcs)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">1 pcs</span><span class="product-type-badge">Obsidian Flames</span></div>
     <div class="product-info"><h3><a class="card-link" href="/en/card/obsidian-flames-bulk-82-ks/">Obsidian Flames Bulk (82 pcs)</a></h3><div class="product-price">250 <small>CZK</small></div></div>
   </div>
-<div class="product-card prerendered">
+<div class="product-card prerendered" data-podkat="ostatni">
     <div class="product-img-wrap"><img src="/img/s/img_1302.jpg.webp" srcset="/img/s/img_1302.jpg.webp 400w, /img/m/img_1302.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/img_1302.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Obsidian Flames Mix (100 pcs)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">1 pcs</span><span class="product-type-badge">Obsidian Flames</span></div>
     <div class="product-info"><h3><a class="card-link" href="/en/card/obsidian-flames-mix-100-ks/">Obsidian Flames Mix (100 pcs)</a></h3><div class="product-price">300 <small>CZK</small></div></div>
   </div>
-<div class="product-card prerendered">
-    <div class="product-img-wrap"><img src="/img/s/img_1324.jpg.webp" srcset="/img/s/img_1324.jpg.webp 400w, /img/m/img_1324.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/img_1324.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Prismatic Evolutions Bulk (50 pcs)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">3 pcs</span><span class="product-type-badge">Prismatic Evolutions</span></div>
-    <div class="product-info"><h3><a class="card-link" href="/en/card/prismatic-evolutions-bulk-50-ks/">Prismatic Evolutions Bulk (50 pcs)</a></h3><div class="product-price">150 <small>CZK</small></div></div>
-  </div>
-<div class="product-card prerendered">
-    <div class="product-img-wrap"><img src="/img/s/img_1511.jpg.webp" srcset="/img/s/img_1511.jpg.webp 400w, /img/m/img_1511.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/img_1511.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Mix Bulk (100 pcs)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">1 pcs</span><span class="product-type-badge">Mix</span></div>
-    <div class="product-info"><h3><a class="card-link" href="/en/card/mix-bulk-100-ks/">Mix Bulk (100 pcs)</a></h3><div class="product-price">250 <small>CZK</small></div></div>
-  </div>
-<div class="product-card prerendered">
+<div class="product-card prerendered" data-podkat="ostatni">
     <div class="product-img-wrap"><img src="/img/s/img_9818.jpeg.webp" srcset="/img/s/img_9818.jpeg.webp 400w, /img/m/img_9818.jpeg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/img_9818.jpeg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Black &amp; White Pack (100 pcs)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">3 pcs</span><span class="product-type-badge">Mix</span></div>
     <div class="product-info"><h3><a class="card-link" href="/en/card/black-white-pack-100-ks/">Black &amp; White Pack (100 pcs)</a></h3><div class="product-price">300 <small>CZK</small></div></div>
   </div>
-<div class="product-card prerendered">
-    <div class="product-img-wrap"><img src="/img/s/img_1710.jpg.webp" srcset="/img/s/img_1710.jpg.webp 400w, /img/m/img_1710.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/img_1710.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Mega Evolutions Bulk (84 pcs)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">4 pcs</span><span class="product-type-badge">Mega Evolutions</span></div>
-    <div class="product-info"><h3><a class="card-link" href="/en/card/mega-evolutions-bulk-84-ks/">Mega Evolutions Bulk (84 pcs)</a></h3><div class="product-price">250 <small>CZK</small></div></div>
-  </div>
-<div class="product-card prerendered">
+<div class="product-card prerendered" data-podkat="ostatni">
     <div class="product-img-wrap"><img src="/img/s/img_1800_2.jpg.webp" srcset="/img/s/img_1800_2.jpg.webp 400w, /img/m/img_1800_2.jpg.webp 800w" sizes="(max-width: 600px) 100vw, 320px" data-orig="/img/img_1800_2.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="Korean Bulk (500 pcs)" width="400" height="400" decoding="async" loading="lazy"/><span class="stock-badge">2 pcs</span><span class="product-type-badge">Korean</span></div>
-    <div class="product-info"><h3><a class="card-link" href="/en/card/korejsky-bulk-500-ks/">Korean Bulk (500 pcs)</a></h3><div class="product-price">1,000 <small>CZK</small></div></div>
+    <div class="product-info"><h3><a class="card-link" href="/en/card/korejsky-bulk-500-ks/">Korean Bulk (500 pcs)</a></h3><div class="product-price">700 <small>CZK</small></div></div>
   </div>
-<div class="product-card prerendered">
-    <div class="product-img-wrap"><img src="/img/pks-gastly-haunter-gengar-9-karet-mxke22700-1.webp" alt="Gastly → Haunter → Gengar (9 cards)" decoding="async" loading="lazy"/><span class="stock-badge">1 pcs</span><span class="product-type-badge">Mix</span></div>
-    <div class="product-info"><h3><a class="card-link" href="/en/card/gastly-haunter-gengar-9-karet/">Gastly → Haunter → Gengar (9 cards)</a></h3><div class="product-price">100 <small>CZK</small></div></div>
+<div class="product-card prerendered" data-podkat="master">
+    <div class="product-img-wrap"><img src="/img/pks-master-set-mega-evolution-105-karet-mxqbf2km0-1.webp" alt="Master Set: Mega Evolution (105 cards)" decoding="async" loading="lazy"/><span class="stock-badge">1 pcs</span><span class="product-type-badge">Mix</span></div>
+    <div class="product-info"><h3><a class="card-link" href="/en/card/master-set-mega-evolution-105-karet/">Master Set: Mega Evolution (105 cards)</a></h3><div class="product-price">350 <small>CZK</small></div></div>
   </div>
-<div class="product-card prerendered">
-    <div class="product-img-wrap"><img src="/img/pks-evolucni-pokemon-bulk-123-karet-mxke22le1-1.webp" alt="Evoluční Pokémon Bulk (123 cards)" decoding="async" loading="lazy"/><span class="stock-badge">1 pcs</span><span class="product-type-badge">Mix</span></div>
-    <div class="product-info"><h3><a class="card-link" href="/en/card/evolucni-pokemon-bulk-123-karet/">Evoluční Pokémon Bulk (123 cards)</a></h3><div class="product-price">350 <small>CZK</small></div></div>
+<div class="product-card prerendered" data-podkat="master">
+    <div class="product-img-wrap"><img src="/img/pks-master-set-twilight-masquerade-79-karet-mxqbf4dg1-1.webp" alt="Master Set: Twilight Masquerade (79 cards)" decoding="async" loading="lazy"/><span class="stock-badge">1 pcs</span><span class="product-type-badge">Mix</span></div>
+    <div class="product-info"><h3><a class="card-link" href="/en/card/master-set-twilight-masquerade-79-karet/">Master Set: Twilight Masquerade (79 cards)</a></h3><div class="product-price">250 <small>CZK</small></div></div>
+  </div>
+<div class="product-card prerendered" data-podkat="master">
+    <div class="product-img-wrap"><img src="/img/pks-master-set-phantasmal-flames-67-karet-mxqbf5v62-1.webp" alt="Master Set: Phantasmal Flames (67 cards)" decoding="async" loading="lazy"/><span class="stock-badge">1 pcs</span><span class="product-type-badge">Mix</span></div>
+    <div class="product-info"><h3><a class="card-link" href="/en/card/master-set-phantasmal-flames-67-karet/">Master Set: Phantasmal Flames (67 cards)</a></h3><div class="product-price">200 <small>CZK</small></div></div>
+  </div>
+<div class="product-card prerendered" data-podkat="master">
+    <div class="product-img-wrap"><img src="/img/pks-master-set-151-106-karet-mxqbf7263-1.webp" alt="Master Set: 151 (106 cards)" decoding="async" loading="lazy"/><span class="stock-badge">1 pcs</span><span class="product-type-badge">Mix</span></div>
+    <div class="product-info"><h3><a class="card-link" href="/en/card/master-set-151-106-karet/">Master Set: 151 (106 cards)</a></h3><div class="product-price">350 <small>CZK</small></div></div>
+  </div>
+<div class="product-card prerendered" data-podkat="master">
+    <div class="product-img-wrap"><img src="/img/pks-master-set-scarlet-violet-90-karet-mxqbf8ug4-1.webp" alt="Master Set: Scarlet &amp; Violet (90 cards)" decoding="async" loading="lazy"/><span class="stock-badge">1 pcs</span><span class="product-type-badge">Mix</span></div>
+    <div class="product-info"><h3><a class="card-link" href="/en/card/master-set-scarlet-violet-90-karet/">Master Set: Scarlet &amp; Violet (90 cards)</a></h3><div class="product-price">300 <small>CZK</small></div></div>
+  </div>
+<div class="product-card prerendered" data-podkat="master">
+    <div class="product-img-wrap"><img src="/img/pks-master-set-stellar-crown-76-karet-mxqbfdlb0-1.webp" alt="Master Set: Stellar Crown (76 cards)" decoding="async" loading="lazy"/><span class="stock-badge">1 pcs</span><span class="product-type-badge">Mix</span></div>
+    <div class="product-info"><h3><a class="card-link" href="/en/card/master-set-stellar-crown-76-karet/">Master Set: Stellar Crown (76 cards)</a></h3><div class="product-price">300 <small>CZK</small></div></div>
   </div>
 <!--/PRERENDER:bulks-->
     <div class="no-results" id="no-results">
@@ -1752,7 +1763,7 @@ function closeModal() {
 }
 
 // ── FILTRY ──
-const activeFilters = { price: 'all', series: 'all', era: 'all', q: '' };
+const activeFilters = { price: 'all', series: 'all', era: 'all', q: '', podkat: 'all' };
 let activeSort = 'default';
 
 function applySort() {
@@ -1799,10 +1810,12 @@ function applyFilters() {
     const seriesOk = activeFilters.series === 'all' || series.includes(activeFilters.series);
     const eraOk = activeFilters.era === 'all' || (card.dataset.era || '') === activeFilters.era;
     const qOk = !activeFilters.q || (card.dataset.title || '').includes(activeFilters.q) || (card.dataset.slug || '').includes(activeFilters.q);
+    // podkategorie platí jen pro mixy karet (bulk), decky a singly neovlivní
+    const podkatOk = activeFilters.podkat === 'all' || !card.classList.contains('product-card') || card.dataset.podkat === activeFilters.podkat;
 
     const grid = card.parentElement ? card.parentElement.id : '';
     perGrid[grid] = perGrid[grid] || 0;
-    if (priceOk && seriesOk && eraOk && qOk) {
+    if (priceOk && seriesOk && eraOk && qOk && podkatOk) {
       card.classList.remove('hidden');
       visible++;
       perGrid[grid]++;
@@ -1960,8 +1973,38 @@ function prirad_slugy(raw) {
       while (seen.has(sl)) sl = base + '-' + (n++);
       seen.add(sl);
       p.slug = sl;
+      p._podkat = podkategorie(p);   // podle českého názvu, ještě před překladem
     }
   }
+}
+
+/* ── Podkategorie mixů karet: evoluce · master sety · dle typu · ostatní ──
+   Lze nastavit ručně v adminu (pole podkategorie), jinak se pozná z názvu. Stejné pravidlo je v build.mjs. */
+const PODKATEGORIE = ['evoluce', 'master', 'typ', 'ostatni'];
+const TYPY_RE = /\b(vodni|ohniv|travn|elektric|psychic|bojov|temn|kovov|drac|vil[aey]|normaln|bezbarv|typ|water|fire|grass|lightning|electric|psychic|fighting|darkness|metal|steel|dragon|fairy|colorless)/;
+function podkategorie(p) {
+  if (PODKATEGORIE.includes(p.podkategorie)) return p.podkategorie;
+  const t = norm(p.title || '');
+  if (/master\s*set/.test(t)) return 'master';
+  if (/evolu|→|->/.test(t)) return 'evoluce';
+  if (TYPY_RE.test(t)) return 'typ';
+  return 'ostatni';
+}
+function nastavPodkat(k) {
+  activeFilters.podkat = k;
+  document.querySelectorAll('#podkat-pills .podkat').forEach(b => b.classList.toggle('on', b.dataset.podkat === k));
+  applyFilters();
+}
+function aktualizujPodkat(bulks) {
+  const n = { all: bulks.length, evoluce: 0, master: 0, typ: 0, ostatni: 0 };
+  bulks.forEach(p => { n[p._podkat || podkategorie(p)]++; });
+  for (const k of Object.keys(n)) {
+    const el = document.getElementById('pk-n-' + k);
+    if (el) el.textContent = n[k] || '';
+    const b = document.querySelector('#podkat-pills [data-podkat="' + k + '"]');
+    if (b && k !== 'all') b.hidden = !n[k];
+  }
+  if (activeFilters.podkat !== 'all' && !n[activeFilters.podkat]) nastavPodkat('all');
 }
 
 /* ── Jazyk stránky (anglickou verzi /en/ generuje build.mjs z této stránky) ── */
@@ -2015,7 +2058,7 @@ function buildBulkCard(p) {
   const ft = isFeatured(p);
   const nw = isNew(p);
   const d = JSON.stringify({imgs:p.imgs, title:p.title, price:String(p.price), stock:stockStr, series:p.seriesLabel, era:p.era || '', type:p.type, desc:p.desc, features:p.features, soldout:so, featured:ft, isnew:nw, slug:p.slug, stockNum:(Number(p.stock)||0), receptId:p.receptId||''});
-  return `<div class="product-card${so ? ' soldout' : ''}${ft ? ' featured' : ''}" data-price="${p.price}" data-series="${p.series}" data-era="${p.era || ''}" data-title="${norm(p.title)}" data-slug="${p.slug}" data-stock="${p.stock || 0}" data-added="${addedTs(p)}" onclick='openModal(${d.replace(/'/g,"&#39;")})'>
+  return `<div class="product-card${so ? ' soldout' : ''}${ft ? ' featured' : ''}" data-podkat="${p._podkat || podkategorie(p)}" data-price="${p.price}" data-series="${p.series}" data-era="${p.era || ''}" data-title="${norm(p.title)}" data-slug="${p.slug}" data-stock="${p.stock || 0}" data-added="${addedTs(p)}" onclick='openModal(${d.replace(/'/g,"&#39;")})'>
     <div class="product-img-wrap">
       ${cardImg(p.imgs[0], p.title)}
       ${so ? SOLDOUT_OVERLAY : ''}
@@ -2110,6 +2153,7 @@ async function loadProducts() {
     grid.appendChild(noRes);
     const bulksOrdered = [...data.bulks.filter(isSoldOut), ...data.bulks.filter(p => !isSoldOut(p) && !isFeatured(p)), ...data.bulks.filter(isFeatured)];
     bulksOrdered.forEach(p => grid.insertAdjacentHTML('afterbegin', buildBulkCard(p)));
+    aktualizujPodkat(data.bulks);
 
     // Decks
     const decksGrid = document.getElementById('decks-grid');

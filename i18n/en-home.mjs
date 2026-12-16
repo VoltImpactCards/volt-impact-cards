@@ -63,8 +63,15 @@ export default [
 
   // ── nabídka a filtry ──
   ['<div class="section-tag">↓ Nabídka</div>', '<div class="section-tag">↓ Shop</div>'],
-  ['<h2 class="section-title">Bulk <span>sety</span></h2>', '<h2 class="section-title">Bulk <span>sets</span></h2>'],
-  ['Kompletní sety a mix balíčky – klikněte pro detail', 'Complete sets and mixed lots – click for details'],
+  ['<h2 class="section-title">Mixy <span>karet</span></h2>', '<h2 class="section-title">Bulk <span>sets</span></h2>'],
+  ['<li><a href="#bulk">Mixy</a></li>', '<li><a href="#bulk">Bulk</a></li>'],
+  ['Mixy evolucí, master sety a mixy podle typu – klikněte pro detail', 'Evolution mixes, master sets and mixes by type – click for details'],
+  ['aria-label="Druh mixu"', 'aria-label="Bulk type"'],
+  ['onclick="nastavPodkat(\'all\')">Vše<', 'onclick="nastavPodkat(\'all\')">All<'],
+  ['>Mixy evolucí<span', '>Evolution mixes<span'],
+  ['>Master sety<span', '>Master sets<span'],
+  ['>Mixy dle typu<span', '>Mixes by type<span'],
+  ['>Ostatní mixy<span', '>Other mixes<span'],
   ['for="filter-search">Hledat</label>', 'for="filter-search">Search</label>'],
   ['placeholder="Název nebo číslo karty…"', 'placeholder="Card name or number…"'],
   ['aria-label="Vymazat hledání"', 'aria-label="Clear search"'],

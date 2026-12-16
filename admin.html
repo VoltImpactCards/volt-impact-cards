@@ -190,6 +190,16 @@
           </select>
         </div>
       </div>
+      <div class="form-group" id="podkat-box">
+        <label>Druh mixu <span style="opacity:.6;font-weight:400">(jen pro Mixy karet)</span></label>
+        <select id="f-podkat">
+          <option value="">Automaticky podle názvu</option>
+          <option value="evoluce">Mixy evolucí</option>
+          <option value="master">Master sety</option>
+          <option value="typ">Mixy dle typu</option>
+          <option value="ostatni">Ostatní mixy</option>
+        </select>
+      </div>
       <div class="form-row">
         <div class="form-group">
           <label>Éra <span style="opacity:.6;font-weight:400">(doplní se podle série)</span></label>
@@ -351,7 +361,7 @@
 
   <!-- TABS -->
   <div class="tabs">
-    <div class="tab active" onclick="switchTab('bulks')" id="tab-bulks">Bulk sety <span class="tab-count" id="cnt-bulks">0</span></div>
+    <div class="tab active" onclick="switchTab('bulks')" id="tab-bulks">Mixy karet <span class="tab-count" id="cnt-bulks">0</span></div>
     <div class="tab" onclick="switchTab('singles')" id="tab-singles">Singl karty <span class="tab-count" id="cnt-singles">0</span></div>
     <div class="tab" onclick="switchTab('decks')" id="tab-decks">Decky <span class="tab-count" id="cnt-decks">0</span></div>
     <div class="tab" onclick="switchTab('faktury')" id="tab-faktury">Faktury <span class="tab-count" id="cnt-faktury">0</span></div>
@@ -360,7 +370,7 @@
 
   <!-- TOOLBAR -->
   <div class="toolbar">
-    <span style="font-size:0.85rem;color:var(--grey)" id="tab-desc">Bulk sety a mix balíčky</span>
+    <span style="font-size:0.85rem;color:var(--grey)" id="tab-desc">Mixy karet – evoluce, master sety, dle typu, ostatní</span>
     <div class="toolbar-right">
       <button class="btn btn-yellow btn-sm" onclick="openAddModal()">
         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -699,7 +709,7 @@ function switchTab(tab) {
   if (jeRecenze) { document.getElementById('nl-token-r').value = nlToken; renderRecenze(); return; }
 
   currentTab = tab;
-  const descs = { bulks: 'Bulk sety a mix balíčky', singles: 'Singl karty', decks: 'Hotové decky k hraní' };
+  const descs = { bulks: 'Mixy karet – evoluce, master sety, dle typu, ostatní', singles: 'Singl karty', decks: 'Hotové decky k hraní' };
   document.getElementById('tab-desc').textContent = descs[tab];
   renderTab(tab);
 }
@@ -760,6 +770,8 @@ function openEditModal(tab, idx) {
   document.getElementById('f-price').value = p.price || 0;
   document.getElementById('f-stock').value = p.stock || 0;
   document.getElementById('f-featured').value = p.featured === true ? 'yes' : 'no';
+  document.getElementById('f-podkat').value = p.podkategorie || '';
+  document.getElementById('podkat-box').style.display = tab === 'bulks' ? '' : 'none';
   document.getElementById('f-era').value   = p.era || 'sv';
   document.getElementById('f-desc').value  = p.desc || '';
   document.getElementById('f-title-en').value = p.titleEn || '';
@@ -788,6 +800,8 @@ function openAddModal() {
   document.getElementById('f-price').value = '';
   document.getElementById('f-stock').value = 1;
   document.getElementById('f-featured').value = 'no';
+  document.getElementById('f-podkat').value = '';
+  document.getElementById('podkat-box').style.display = currentTab === 'bulks' ? '' : 'none';
   document.getElementById('f-era').value   = 'sv';
   document.getElementById('f-desc').value  = '';
   document.getElementById('f-title-en').value = '';
@@ -1424,6 +1438,8 @@ function saveProduct() {
   const price = parseInt(document.getElementById('f-price').value) || 0;
   const stock = parseInt(document.getElementById('f-stock').value) || 0;
   const featured = document.getElementById('f-featured').value === 'yes';
+  // druh mixu: prázdné = web ho pozná z názvu (Master Set…, Evoluční…, Vodní…)
+  const podkategorie = tab === 'bulks' ? (document.getElementById('f-podkat').value || undefined) : undefined;
   const era   = document.getElementById('f-era').value;
   const series = document.getElementById('f-series').value;
   const desc  = document.getElementById('f-desc').value.trim();
@@ -1445,7 +1461,7 @@ function saveProduct() {
     seriesLabel: seriesLabels[series] || series,
     type: tab === 'bulks' ? 'Bulk' : tab === 'singles' ? 'Single' : 'Deck',
     desc, features, featured,
-    titleEn, descEn, featuresEn
+    titleEn, descEn, featuresEn, podkategorie
   };
 
   if (idx === -1) {

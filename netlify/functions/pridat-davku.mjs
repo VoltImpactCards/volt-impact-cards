@@ -88,7 +88,9 @@ function sestavProdukt(p, imgPaths) {
       receptId: String(p.receptId),
       aktivni: true,
       zdrojSklad: String(p.sklad),
-      zdrojSkladNazev: SKLAD_NAZVY[p.sklad]
+      zdrojSkladNazev: SKLAD_NAZVY[p.sklad],
+      // volitelný druh mixu (evoluce | master | typ | ostatni); bez něj ho web pozná z názvu
+      ...(['evoluce', 'master', 'typ', 'ostatni'].includes(p.podkategorie) ? { podkategorie: p.podkategorie } : {})
     }
   };
 }

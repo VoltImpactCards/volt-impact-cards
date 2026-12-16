@@ -367,6 +367,19 @@ let ERA_PAGES = new Set();
 
 /* Balík z PokéSkladu (receptId): stránka si po načtení ověří dostupnost ve skladu.
    Když už se prodal, ukáže „Prodáno" a schová tlačítko do košíku. Statická stránka zůstává (adresa se nemění). */
+/* Podkategorie mixů karet (bulk) – stejné pravidlo jako v index.html:
+   ruční volba z adminu (pole podkategorie), jinak podle názvu. */
+const PODKATEGORIE = ['evoluce', 'master', 'typ', 'ostatni'];
+const PODKAT_NAZEV = { evoluce: 'Mix evolucí', master: 'Master set', typ: 'Mix dle typu', ostatni: 'Mix karet' };
+const TYPY_RE = /\b(vodni|ohniv|travn|elektric|psychic|bojov|temn|kovov|drac|vil[aey]|normaln|bezbarv|typ|water|fire|grass|lightning|electric|psychic|fighting|darkness|metal|steel|dragon|fairy|colorless)/;
+function podkategorie(p) {
+  if (PODKATEGORIE.includes(p.podkategorie)) return p.podkategorie;
+  const t = norm(p.title || '');
+  if (/master\s*set/.test(t)) return 'master';
+  if (/evolu|→|->/.test(t)) return 'evoluce';
+  if (TYPY_RE.test(t)) return 'typ';
+  return 'ostatni';
+}
 const kontrolaBaliku = (receptId, prodano) => receptId ? `<script>
 (function(){var id=${JSON.stringify(String(receptId))};
 fetch('/.netlify/functions/dostupnost',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
@@ -384,7 +397,7 @@ function productPage(p, similar) {
   const img = `${SITE}/${p.imgs[0]}`;
   const era = ERA_LABELS[p.era] || '';
   const so = p.stock === 0 || p.soldout === true;
-  const kind = p.type === 'Single' ? 'Singl karta' : p.type === 'Deck' ? 'Deck' : 'Bulk set';
+  const kind = p.type === 'Single' ? 'Singl karta' : p.type === 'Deck' ? 'Deck' : PODKAT_NAZEV[podkategorie(p)];
   // Češi hledají „pokemon karta glaceon", ne jen „glaceon 038/189" – proto typ v titulku
   const titleKind = p.type === 'Single' ? 'Pokémon karta' : p.type === 'Deck' ? 'Pokémon deck' : (/bulk/i.test(p.title) ? 'Pokémon karty' : 'Pokémon karty bulk');
   const descKind = p.type === 'Single' ? 'Pokémon karta' : p.type === 'Deck' ? 'Hotový Pokémon deck' : 'Bulk Pokémon karet';
@@ -700,7 +713,7 @@ function prerenderKarta(p, i = 99) {
     <div class="deck-img-wrap">${img}${soldout}${featured}<span class="deck-stock-badge${so ? ' soldout-badge' : ''}">${sklad}</span><span class="deck-type-badge">${esc(p.seriesLabel || 'Deck')}</span></div>
     <div class="deck-info"><h3>${odkaz}</h3><div class="deck-price">${p.price} <small>Kč</small></div></div>
   </div>`;
-  return `<div class="product-card prerendered${so ? ' soldout' : ''}${ft ? ' featured' : ''}">
+  return `<div class="product-card prerendered${so ? ' soldout' : ''}${ft ? ' featured' : ''}" data-podkat="${podkategorie(p)}">
     <div class="product-img-wrap">${img}${soldout}${featured}<span class="stock-badge${so ? ' soldout-badge' : ''}">${sklad}</span><span class="product-type-badge">${esc(p.seriesLabel || '')}</span></div>
     <div class="product-info"><h3>${odkaz}</h3><div class="product-price">${p.price} <small>Kč</small></div></div>
   </div>`;
@@ -926,6 +939,7 @@ const FEAT_EN = { 'Near Mint (NM) stav': 'Near Mint (NM) condition', 'Lightly Pl
   'Bez duplicit': 'No duplicates', 'Singl karta': 'Single card', 'Může obsahovat duplicity': 'May contain duplicates' };
 const enP = p => ({
   ...p,
+  podkategorie: podkategorie(p),   // podle českého názvu, ještě před překladem
   title: p.titleEn || String(p.title).replace(/\((\d+) ks\)/, '($1 pcs)').replace(/\((\d+) karet\)/, '($1 cards)'),
   desc: p.descEn || p.desc,
   features: (p.featuresEn && p.featuresEn.length) ? p.featuresEn : (p.features || []).map(f => FEAT_EN[f] || f)
@@ -1348,7 +1362,7 @@ if (existsSync('index.html')) {
     <div class="deck-img-wrap">${img}${soldout}${featured}<span class="deck-stock-badge${so ? ' soldout-badge' : ''}">${sklad}</span><span class="deck-type-badge">${esc(p.seriesLabel || 'Deck')}</span></div>
     <div class="deck-info"><h3>${odkaz}</h3><div class="deck-price">${cena}</div></div>
   </div>`;
-    return `<div class="product-card prerendered${so ? ' soldout' : ''}${ft ? ' featured' : ''}">
+    return `<div class="product-card prerendered${so ? ' soldout' : ''}${ft ? ' featured' : ''}" data-podkat="${podkategorie(p)}">
     <div class="product-img-wrap">${img}${soldout}${featured}<span class="stock-badge${so ? ' soldout-badge' : ''}">${sklad}</span><span class="product-type-badge">${esc(p.seriesLabel || '')}</span></div>
     <div class="product-info"><h3>${odkaz}</h3><div class="product-price">${cena}</div></div>
   </div>`;
