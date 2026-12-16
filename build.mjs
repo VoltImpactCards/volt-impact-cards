@@ -371,7 +371,7 @@ let ERA_PAGES = new Set();
    ruční volba z adminu (pole podkategorie), jinak podle názvu. */
 const PODKATEGORIE = ['evoluce', 'master', 'typ', 'ostatni'];
 const PODKAT_NAZEV = { evoluce: 'Mix evolucí', master: 'Master set', typ: 'Mix dle typu', ostatni: 'Mix karet' };
-const TYPY_RE = /\b(vodni|ohniv|travn|elektric|psychic|bojov|temn|kovov|drac|vil[aey]|normaln|bezbarv|typ|water|fire|grass|lightning|electric|psychic|fighting|darkness|metal|steel|dragon|fairy|colorless)/;
+const TYPY_RE = /\b(vodni|ohniv|travn|elektric|blesk|psychic|bojov|temn|kovov|drac|vil[aey]|normaln|bezbarv|typ|water|fire|grass|lightning|electric|psychic|fighting|darkness|metal|steel|dragon|fairy|colorless)/;
 function podkategorie(p) {
   if (PODKATEGORIE.includes(p.podkategorie)) return p.podkategorie;
   const t = norm(p.title || '');

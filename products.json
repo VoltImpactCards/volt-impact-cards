@@ -264,7 +264,7 @@
         "img/img_1322.jpg"
       ],
       "title": "Phantasmal Flames Bulk (71 ks)",
-      "price": 250,
+      "price": 210,
       "stock": 3,
       "series": "flames",
       "seriesLabel": "Phantasmal Flames",
@@ -295,7 +295,7 @@
         "img/img_0801_3.jpg"
       ],
       "title": "Japonský Bulk (500 ks)",
-      "price": 750,
+      "price": 1250,
       "stock": 4,
       "series": "japan",
       "era": "mix",
@@ -362,7 +362,7 @@
         "img/img_1661.jpg"
       ],
       "title": "Evolution set – Lost Origin",
-      "price": 260,
+      "price": 240,
       "stock": 1,
       "series": "lost",
       "era": "swsh",
@@ -422,7 +422,7 @@
         "img/img_0801_2.jpg"
       ],
       "title": "Korejský Bulk (500 ks)",
-      "price": 700,
+      "price": 1250,
       "stock": 2,
       "series": "korean",
       "era": "mix",
@@ -451,7 +451,7 @@
         "img/pks-gastly-haunter-gengar-9-karet-mxke22700-1.webp"
       ],
       "title": "Gastly → Haunter → Gengar (9 karet)",
-      "price": 100,
+      "price": 25,
       "stock": 1,
       "series": "mix",
       "era": "mix",
@@ -543,7 +543,7 @@
         "img/pks-master-set-white-flare-70-karet-mxlqmmnh1-3.webp"
       ],
       "title": "Master Set: White Flare (70 karet)",
-      "price": 250,
+      "price": 210,
       "stock": 1,
       "series": "mix",
       "era": "mix",
@@ -609,7 +609,7 @@
         "img/pks-master-set-151-121-karet-mxlsplba1-6.webp"
       ],
       "title": "Master Set: 151 (121 karet)",
-      "price": 400,
+      "price": 360,
       "stock": 1,
       "series": "mix",
       "era": "mix",
@@ -639,7 +639,7 @@
         "img/pks-master-set-white-flare-70-karet-mxqam3g40-3.webp"
       ],
       "title": "Master Set: White Flare (70 karet)",
-      "price": 250,
+      "price": 210,
       "stock": 1,
       "series": "mix",
       "era": "mix",
@@ -703,7 +703,7 @@
         "img/pks-master-set-mega-evolution-105-karet-mxqbf2km0-4.webp"
       ],
       "title": "Master Set: Mega Evolution (105 karet)",
-      "price": 350,
+      "price": 310,
       "stock": 1,
       "series": "mix",
       "era": "mix",
@@ -733,7 +733,7 @@
         "img/pks-master-set-twilight-masquerade-79-karet-mxqbf4dg1-3.webp"
       ],
       "title": "Master Set: Twilight Masquerade (79 karet)",
-      "price": 250,
+      "price": 230,
       "stock": 1,
       "series": "mix",
       "era": "mix",
@@ -794,7 +794,7 @@
         "img/pks-master-set-151-106-karet-mxqbf7263-4.webp"
       ],
       "title": "Master Set: 151 (106 karet)",
-      "price": 350,
+      "price": 310,
       "stock": 1,
       "series": "mix",
       "era": "mix",
@@ -825,7 +825,7 @@
         "img/pks-master-set-scarlet-violet-90-karet-mxqbf8ug4-4.webp"
       ],
       "title": "Master Set: Scarlet & Violet (90 karet)",
-      "price": 300,
+      "price": 270,
       "stock": 1,
       "series": "mix",
       "era": "mix",
@@ -855,7 +855,7 @@
         "img/pks-master-set-stellar-crown-76-karet-mxqbfdlb0-3.webp"
       ],
       "title": "Master Set: Stellar Crown (76 karet)",
-      "price": 300,
+      "price": 220,
       "stock": 1,
       "series": "mix",
       "era": "mix",
@@ -888,7 +888,7 @@
         "img/pks-evolucni-pokemon-bulk-148-karet-mxqbuvmn0-6.webp"
       ],
       "title": "Evoluční Pokémon Bulk (148 karet)",
-      "price": 450,
+      "price": 440,
       "stock": 1,
       "series": "mix",
       "era": "mix",
@@ -917,7 +917,7 @@
         "img/pks-kovovi-pokemoni-bulk-47-karet-mxqbuy7r1-2.webp"
       ],
       "title": "Kovoví Pokémoni — Bulk (47 karet)",
-      "price": 150,
+      "price": 140,
       "stock": 1,
       "series": "mix",
       "era": "mix",
@@ -1007,7 +1007,7 @@
         "img/pks-bezbarvi-pokemoni-bulk-74-karet-mxqbv0xr4-3.webp"
       ],
       "title": "Bezbarví Pokémoni — Bulk (74 karet)",
-      "price": 250,
+      "price": 220,
       "stock": 1,
       "series": "mix",
       "era": "mix",
@@ -1067,7 +1067,7 @@
         "img/pks-temni-pokemoni-bulk-66-karet-mxqbv7jf0-3.webp"
       ],
       "title": "Temní Pokémoni — Bulk (66 karet)",
-      "price": 200,
+      "price": 190,
       "stock": 1,
       "series": "mix",
       "era": "mix",
@@ -1097,7 +1097,7 @@
         "img/pks-psychicti-pokemoni-bulk-69-karet-mxqbv95w1-3.webp"
       ],
       "title": "Psychičtí Pokémoni — Bulk (69 karet)",
-      "price": 250,
+      "price": 200,
       "stock": 1,
       "series": "mix",
       "era": "mix",
@@ -1127,7 +1127,7 @@
         "img/pks-travni-pokemoni-bulk-66-karet-mxqbvail2-3.webp"
       ],
       "title": "Travní Pokémoni — Bulk (66 karet)",
-      "price": 200,
+      "price": 190,
       "stock": 1,
       "series": "mix",
       "era": "mix",
@@ -1157,7 +1157,7 @@
         "img/pks-vodni-pokemoni-bulk-79-karet-mxqbvc0f3-3.webp"
       ],
       "title": "Vodní Pokémoni — Bulk (79 karet)",
-      "price": 250,
+      "price": 230,
       "stock": 1,
       "series": "mix",
       "era": "mix",

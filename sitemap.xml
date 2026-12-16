@@ -79,30 +79,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://voltimpactcards.com/karta/journey-together-mix-100-ks/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://voltimpactcards.com/karta/shrouded-fable-bulk-48-ks/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://voltimpactcards.com/karta/obsidian-flames-bulk-82-ks/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://voltimpactcards.com/karta/obsidian-flames-mix-100-ks/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://voltimpactcards.com/karta/ultra-pack-100-ks/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -211,6 +187,66 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://voltimpactcards.com/karta/evolucni-pokemon-bulk-148-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/karta/kovovi-pokemoni-bulk-47-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/karta/bleskovi-pokemoni-bulk-57-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/karta/ohnivi-pokemoni-bulk-56-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/karta/bezbarvi-pokemoni-bulk-74-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/karta/bojovi-pokemoni-bulk-72-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/karta/temni-pokemoni-bulk-66-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/karta/psychicti-pokemoni-bulk-69-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/karta/travni-pokemoni-bulk-66-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/karta/vodni-pokemoni-bulk-79-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://voltimpactcards.com/karta/pikachu-052-196/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -313,12 +349,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voltimpactcards.com/serie/obsidian/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://voltimpactcards.com/serie/lost/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -326,12 +356,6 @@
   </url>
   <url>
     <loc>https://voltimpactcards.com/era/swsh/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://voltimpactcards.com/era/sv/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -434,30 +458,6 @@
   </url>
   <url>
     <loc>https://voltimpactcards.com/en/card/japonsky-bulk-500-ks/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://voltimpactcards.com/en/card/journey-together-mix-100-ks/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://voltimpactcards.com/en/card/shrouded-fable-bulk-48-ks/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://voltimpactcards.com/en/card/obsidian-flames-bulk-82-ks/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://voltimpactcards.com/en/card/obsidian-flames-mix-100-ks/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -571,6 +571,66 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://voltimpactcards.com/en/card/evolucni-pokemon-bulk-148-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/en/card/kovovi-pokemoni-bulk-47-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/en/card/bleskovi-pokemoni-bulk-57-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/en/card/ohnivi-pokemoni-bulk-56-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/en/card/bezbarvi-pokemoni-bulk-74-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/en/card/bojovi-pokemoni-bulk-72-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/en/card/temni-pokemoni-bulk-66-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/en/card/psychicti-pokemoni-bulk-69-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/en/card/travni-pokemoni-bulk-66-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://voltimpactcards.com/en/card/vodni-pokemoni-bulk-79-karet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://voltimpactcards.com/en/card/pikachu-052-196/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -673,12 +733,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://voltimpactcards.com/en/series/obsidian/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://voltimpactcards.com/en/series/lost/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -686,12 +740,6 @@
   </url>
   <url>
     <loc>https://voltimpactcards.com/en/era/swsh/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://voltimpactcards.com/en/era/sv/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
