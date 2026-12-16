@@ -770,7 +770,7 @@
       "source": "pokesklad",
       "pokeskladId": "fc27541e-babb-4643-985e-1b5f97e09f3b",
       "receptId": "fc27541e-babb-4643-985e-1b5f97e09f3b",
-      "aktivni": true,
+      "aktivni": false,
       "zdrojSklad": "spolecny",
       "zdrojSkladNazev": "Společný"
     },
@@ -803,7 +803,7 @@
       "source": "pokesklad",
       "pokeskladId": "f9e3f05a-253f-4c9a-8558-e1b7dcd33406",
       "receptId": "f9e3f05a-253f-4c9a-8558-e1b7dcd33406",
-      "aktivni": true,
+      "aktivni": false,
       "zdrojSklad": "spolecny",
       "zdrojSkladNazev": "Společný"
     },
@@ -956,6 +956,36 @@
       "source": "pokesklad",
       "pokeskladId": "38527716-ec56-4a88-aeff-60db32843dca",
       "receptId": "38527716-ec56-4a88-aeff-60db32843dca",
+      "aktivni": true,
+      "zdrojSklad": "spolecny",
+      "zdrojSkladNazev": "Společný"
+    },
+    {
+      "imgs": [
+        "img/pks-master-set-stellar-crown-76-karet-mxqbfdlb0-1.webp",
+        "img/pks-master-set-stellar-crown-76-karet-mxqbfdlb0-2.webp",
+        "img/pks-master-set-stellar-crown-76-karet-mxqbfdlb0-3.webp"
+      ],
+      "title": "Master Set: Stellar Crown (76 karet)",
+      "price": 300,
+      "stock": 1,
+      "series": "mix",
+      "era": "mix",
+      "seriesLabel": "Mix",
+      "type": "Bulk",
+      "desc": "Scarlet & Violet · 76 unikátních karet bez duplikátů Master Set: Stellar Crown (76 karet) — 300 Kč Počet karet v balení: 76 (76 druhů) 1× Ledyba (Stellar Crown #002) 1× Celebi (Stellar Crown #004) 1× Carnivine (Stellar Crown #007) 1× Gossifleur (Stellar Crown #010) 1× Eldegoss (Stellar Crown #011) 1× Applin (Stellar Crown #012) 1× Lokix (Stellar Crown #016) 1× Toedscool (Stellar Crown #017) 1× Ponyta (Stellar Crown #019) 1× Rapidash (Stellar Crown #020) 1× Pansear (Stellar Crown #021) 1× Reshiram (Stellar Crown #022) 1× Salandit (Stellar Crown #023) 1× Salazzle (Stellar Crown #024) 1× Turtonator (Stellar Crown #025) 1× Scorbunny (Stellar Crown #026) 1× Charcadet (Stellar Crown #029) 1× Lapras (Stellar Crown #031) 1× Marill (Stellar Crown #033) 1× Azumarill (Stellar Crown #034) 1× Finneon (Stellar Crown #035) 1× Lumineon (Stellar Crown #036) 1× Tirtouga (Stellar Crown #037) 1× Froakie (Stellar Crown #039) 1× Frogadier (Stellar Crown #040) 1× Crabominable (Stellar Crown #042) 1× Veluza (Stellar Crown #045) 1× Electabuzz (Stellar Crown #046) 1× Electivire (Stellar Crown #047) 1× Chinchou (Stellar Crown #048) 1× Lanturn (Stellar Crown #049) 1× Joltik (Stellar Crown #050) 1× Charjabug (Stellar Crown #052) 1× Vikavolt (Stellar Crown #053) 1× Togedemaru (Stellar Crown #054) 1× Pawmi (Stellar Crown #056) 1× Slowpoke (Stellar Crown #057) 1× Mewtwo (Stellar Crown #059) 1× Drifloon (Stellar Crown #060) 1× Comfey (Stellar Crown #063) 1× Milcery (Stellar Crown #064) 1× Flittle (Stellar Cr",
+      "features": [
+        "Near Mint (NM) stav",
+        "Originální neporušené karty",
+        "Bez duplicit",
+        "Edice Stellar Crown",
+        "76 karet"
+      ],
+      "featured": false,
+      "addedAt": "2026-12-16",
+      "source": "pokesklad",
+      "pokeskladId": "5013a897-8240-499b-834c-820b2bae72c0",
+      "receptId": "5013a897-8240-499b-834c-820b2bae72c0",
       "aktivni": true,
       "zdrojSklad": "spolecny",
       "zdrojSkladNazev": "Společný"
